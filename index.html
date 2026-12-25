@@ -222,7 +222,7 @@
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
     max-width: 640px;
     margin-bottom: 24px;
   }
@@ -230,21 +230,29 @@
     background: rgba(16,30,60,0.82);
     border: 1px solid rgba(201,164,76,0.52);
     border-radius: 14px;
-    padding: 14px 10px;
+    padding: 13px 5px;
     text-align: center;
+    min-width: 0;
   }
   .kpi-num {
     display: block;
-    font-size: clamp(17px, 4.2vw, 22px);
+    font-size: clamp(15.5px, 4.5vw, 22px);
     font-weight: 800;
     color: var(--gold-light);
     line-height: 1.2;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
   .kpi-label {
     display: block;
     margin-top: 4px;
     font-size: 12px;
     color: #ced7e8;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 430px) {
+    .kpi-label { font-size: 11.5px; }
   }
   .hero-actions {
     display: flex;
@@ -265,6 +273,7 @@
     transition: transform 0.12s, opacity 0.15s;
   }
   .btn:active { transform: scale(0.98); }
+  .btn[href^="tel:"] { white-space: nowrap; }
   .btn-gold {
     background: var(--gold);
     color: var(--navy-deep);
@@ -629,6 +638,7 @@
     font-size: 20px;
     font-weight: 800;
     margin-bottom: 18px;
+    white-space: nowrap;
   }
 
   /* Bottom Sticky Bar */
@@ -650,6 +660,29 @@
     gap: 10px;
   }
   .bottom-inner .btn { flex: 1; font-size: 14.5px; min-height: 44px; padding: 10px 12px; }
+  .bottom-inner .btn-phone {
+    flex-direction: column;
+    line-height: 1.25;
+    padding: 7px 12px;
+    gap: 1px;
+  }
+  .btn-phone .phone-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .btn-phone .phone-num {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .profile-meta span { white-space: nowrap; }
 
   /* Lightbox with Pinch-Zoom & Zoom Controls */
   .lightbox {
@@ -1341,7 +1374,10 @@
 <div class="bottom-bar">
   <div class="bottom-inner">
     <a class="btn btn-ghost" href="#sec-overview">비교표 보기</a>
-    <a class="btn btn-gold" href="tel:1668-3263">📞 상담 1668-3263</a>
+    <a class="btn btn-gold btn-phone" href="tel:1668-3263">
+      <span class="phone-kicker">📞 상담 문의</span>
+      <span class="phone-num">1668-3263</span>
+    </a>
   </div>
 </div>
 
