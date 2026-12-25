@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<title>아스트로골프 | 무기명 골프회원권</title>
+<meta name="description" content="신탁계약 기반 무기명 골프회원권 안내 · 반환형 5년 · 차감형 2년 · 전국 400여 곳 제휴 · 상담 1668-3263">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아스트로골프 | 무기명 골프회원권">
+<meta property="og:description" content="신탁계약 기반 무기명 골프회원권 안내 · 반환형 5년 · 차감형 2년 · 전국 400여 곳 제휴 · 상담 1668-3263">
+<meta property="og:image" content="https://goodwilljjt-prog.github.io/astrogolf/01_blog_cover.png">
+<meta property="og:url" content="https://goodwilljjt-prog.github.io/astrogolf/">
+<meta property="og:site_name" content="아스트로골프">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1428">
+<style>
+  :root {
+    --navy-deep: #0b1428;
+    --navy-dark: #101e3c;
+    --navy: #1b2a4a;
+    --navy-soft: #263a66;
+    --gold: #c9a44c;
+    --gold-light: #e8ce86;
+    --gold-bg: #f9f4e7;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --border: #dfe5f0;
+    --text: #162138;
+    --text-sub: #4f5f7c;
+    --green: #1b5e3a;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--navy-deep);
+  }
+
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Sticky Top Nav — ALL 5 tabs visible on first mobile screen */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 20, 40, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 164, 76, 0.35);
+    padding: 8px 10px;
+  }
+
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    align-items: stretch;
+  }
+
+  .nav-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 44px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #dbe3f2;
+    background: rgba(255,255,255,0.08);
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-pill .nav-top {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .nav-pill.active .nav-top {
+    color: var(--navy-deep);
+  }
+  @media (min-width: 520px) {
+    .nav-pill { font-size: 13px; padding: 6px 8px; }
+    .nav-pill .nav-top { font-size: 11.5px; }
+  }
+  .nav-pill:active, .nav-pill.active {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  /* Video Showcase (9:16 Vertical Promo Reel) */
+  .video-card {
+    margin: 18px auto 20px;
+    max-width: 360px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #070d1a;
+    border: 1px solid rgba(201, 164, 76, 0.55);
+    box-shadow: 0 12px 30px rgba(11, 20, 40, 0.18);
+  }
+  .video-card img.video-anim {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #070d1a;
+    cursor: pointer;
+  }
+  .sound-btn {
+    padding: 6px 12px;
+    min-height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 206, 134, 0.7);
+    background: rgba(201, 164, 76, 0.18);
+    color: var(--gold-light);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sound-btn.playing {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .video-cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--navy-deep);
+    color: #dbe3f2;
+    font-size: 12.5px;
+    border-top: 1px solid rgba(201, 164, 76, 0.25);
+  }
+  .video-cap strong {
+    color: var(--gold-light);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--navy-deep);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.42;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(11,20,40,0.92) 0%, rgba(16,30,60,0.72) 55%, rgba(11,20,40,0.88) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 44px 20px 42px;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(201,164,76,0.2);
+    border: 1px solid rgba(232,206,134,0.65);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(29px, 6.8vw, 44px);
+    line-height: 1.22;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 12px 0 0;
+    color: var(--gold-light);
+    font-size: clamp(17px, 4vw, 22px);
+    font-weight: 700;
+  }
+  .hero-desc {
+    margin: 8px 0 24px;
+    color: #d6dfef;
+    font-size: 15px;
+    max-width: 600px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 640px;
+    margin-bottom: 24px;
+  }
+  .kpi-box {
+    background: rgba(16,30,60,0.82);
+    border: 1px solid rgba(201,164,76,0.52);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .kpi-num {
+    display: block;
+    font-size: clamp(17px, 4.2vw, 22px);
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .kpi-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #ced7e8;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px 0;
+  }
+
+  /* Notice Banner */
+  .draft-note {
+    background: var(--gold-bg);
+    border: 1px solid #e3cf99;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #544115;
+    margin-bottom: 22px;
+  }
+  .draft-note strong { color: #362909; }
+
+  /* Section Card (Blog Post) */
+  .section {
+    scroll-margin-top: 66px;
+    margin-bottom: 28px;
+  }
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(16,30,60,0.05);
+  }
+  .post-head {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: #fff;
+    padding: 20px 20px 18px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .post-cat {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(201,164,76,0.22);
+    color: var(--gold-light);
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .post-head h2 {
+    margin: 0;
+    font-size: clamp(20px, 4.6vw, 25px);
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .post-meta {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #c7d1e4;
+  }
+  .post-body {
+    padding: 20px;
+  }
+  .post-body p {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-size: 15.5px;
+  }
+
+  /* Images */
+  .fig {
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    cursor: zoom-in;
+  }
+  .fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .fig-cap {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-sub);
+    background: #f8faff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Recommend Match Cards */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (min-width: 680px) {
+    .match-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .match-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: #f9fbff;
+  }
+  .match-item .who {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .match-item .pick {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .match-item .why {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    margin-top: 4px;
+  }
+
+  /* Product Cards */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (min-width: 760px) {
+    .tier-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tier-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tier-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .tier-top {
+    padding: 14px 16px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .t-black { background: #1e232d; }
+  .t-pink { background: #b2436e; }
+  .t-purple { background: #634296; }
+  .t-gold { background: #a87e22; }
+  .t-red { background: #a92d38; }
+  .tier-name { font-size: 18px; font-weight: 800; }
+  .tier-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+  }
+  .tier-body {
+    padding: 14px 16px;
+  }
+  .tier-price {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-bottom: 10px;
+  }
+  .tier-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+  }
+  .tier-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid #eef2f8;
+  }
+  .tier-list li span:first-child { color: var(--text-sub); }
+  .tier-list li strong { color: var(--text); text-align: right; }
+
+  .callout {
+    margin: 14px 0;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f1f4fa;
+    border: 1px solid #d5dceb;
+    font-size: 14px;
+    color: #2f3e5c;
+  }
+  .callout strong { color: var(--navy-dark); }
+
+  /* Trust / Guide sub-articles */
+  .sub-article {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    background: #fcfdff;
+  }
+  .sub-article:last-child { margin-bottom: 0; }
+  .sub-article h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--navy-dark);
+  }
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+  }
+  .check-list li {
+    position: relative;
+    padding: 7px 0 7px 22px;
+    font-size: 14.5px;
+    border-top: 1px solid #eef2f8;
+  }
+  .check-list li:first-child { border-top: none; }
+  .check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    color: var(--gold);
+    font-weight: 900;
+  }
+
+  .course-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .course-tag {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  /* FAQ Accordion */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 15px 16px;
+    min-height: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    cursor: pointer;
+  }
+  .faq-q .arrow {
+    flex: 0 0 auto;
+    color: var(--gold);
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 14.5px;
+    color: var(--text-sub);
+    border-top: 1px solid #eef2f8;
+    padding-top: 12px;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Docs Box */
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .doc-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #f8faff;
+  }
+  .doc-box strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .doc-box span {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* Footer CTA */
+  .cta-box {
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(201,164,76,0.45);
+    margin-top: 24px;
+  }
+  .cta-box h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+  .cta-box p {
+    margin: 0 0 18px;
+    color: #d6dfef;
+    font-size: 14.5px;
+  }
+  .phone-slot {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px dashed var(--gold-light);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  /* Bottom Sticky Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(11, 20, 40, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(201,164,76,0.4);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bottom-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+  .bottom-inner .btn { flex: 1; font-size: 14.5px; min-height: 44px; padding: 10px 12px; }
+
+  /* Lightbox with Pinch-Zoom & Zoom Controls */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 10, 22, 0.96);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: rgba(11, 20, 40, 0.92);
+    border-bottom: 1px solid rgba(201,164,76,0.28);
+    z-index: 2;
+  }
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .zoom-btn {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zoom-btn:active { background: var(--gold); color: var(--navy-deep); }
+  .zoom-label {
+    min-width: 48px;
+    text-align: center;
+    color: var(--gold-light);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .lightbox-stage {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    padding: 12px;
+    touch-action: none;
+  }
+  .lightbox-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    transform-origin: center center;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .lightbox-hint {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    font-size: 12.5px;
+    color: #b8c4db;
+    background: rgba(11, 20, 40, 0.88);
+  }
+  .lightbox-close {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .blog-index {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0 0 24px;
+  }
+  @media (min-width: 680px) {
+    .blog-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .idx-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+  .idx-link span:first-child { color: var(--gold); margin-right: 6px; }
+  .idx-arrow { color: var(--text-sub); font-size: 13px; }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (min-width: 620px) {
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .three-col .fig { margin: 0; }
+  .prep-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--gold-bg);
+    border: 1px solid #e3cf99;
+  }
+  .prep-box h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #362909;
+  }
+  .prep-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #4f3d12;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .profile-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 8px 16px 8px 8px;
+    border-radius: 999px;
+    background: rgba(11, 20, 40, 0.72);
+    border: 1px solid rgba(201, 164, 76, 0.55);
+  }
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2px solid var(--gold-light);
+    flex: 0 0 auto;
+  }
+  .profile-meta {
+    text-align: left;
+    line-height: 1.3;
+  }
+  .profile-meta strong {
+    display: block;
+    font-size: 15px;
+    color: #fff;
+  }
+  .profile-meta span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--gold-light);
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="블로그 카테고리">
+  <div class="topbar-inner">
+    <a class="nav-pill" href="#sec-overview"><span class="nav-top">① 전체</span><span>한눈에</span></a>
+    <a class="nav-pill" href="#sec-return"><span class="nav-top">② 5년</span><span>반환형</span></a>
+    <a class="nav-pill" href="#sec-deduct"><span class="nav-top">③ 2년</span><span>차감형</span></a>
+    <a class="nav-pill" href="#sec-trust"><span class="nav-top">④ 신탁</span><span>법인</span></a>
+    <a class="nav-pill" href="#sec-faq"><span class="nav-top">⑤ 상담</span><span>FAQ</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-bg" src="hero_bg.png" alt="야간 골프장 배경">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="profile-row">
+      <img class="profile-avatar" src="profile_model.png" alt="전속모델 KLPGA 김가형 프로">
+      <div class="profile-meta">
+        <strong>아스트로매니저</strong>
+        <span>공식 안내 · 상담 1668-3263</span>
+      </div>
+    </div>
+    <h1>아스트로골프 | 무기명 골프회원권</h1>
+    <p class="hero-sub">신탁계약으로 지키는 입회보증금 · 반환형 5년 · 차감형 2년</p>
+    <p class="hero-desc">법인 · 개인 맞춤 안내. 모든 금액과 이용 조건은 계약서 기준으로 투명하게 안내합니다.</p>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <span class="kpi-num">400여 곳</span>
+        <span class="kpi-label">전국 제휴장</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-num">최대 80%</span>
+        <span class="kpi-label">그린피 할인</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-num">무기명 4인</span>
+        <span class="kpi-label">일본 4곳 포함</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#sec-overview">전 상품 비교표 보기</a>
+      <a class="btn btn-ghost" href="tel:1668-3263">📞 상담 1668-3263</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="draft-note">
+    <strong>최종 완성본 미리보기</strong> · 블로그명 <strong>아스트로골프 | 무기명 골프회원권</strong> · 닉네임 <strong>아스트로매니저</strong> · 상담 <strong>1668-3263</strong> 기준으로 모두 반영됐습니다. 사진은 한 번 터치하면 크게 확대되며, 영상은 터치 시 전체 화면으로 재생됩니다.
+  </div>
+
+  <!-- 목차 -->
+  <div class="blog-index">
+    <a class="idx-link" href="#sec-overview"><div><span>01</span>한눈에 보는 전 상품 비교 (고정 공지)</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-return"><div><span>02</span>반환형 5년 (블랙·핑크·퍼플 + 실버·블루)</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-deduct"><div><span>03</span>차감형 2년 (골드·레드)</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-trust"><div><span>04</span>신탁 안전구조 · 제휴망 · 법인 지원</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-faq"><div><span>05</span>자주 묻는 질문 (FAQ) &amp; 구비서류</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-contact"><div><span>06</span>상담 문의 &amp; 최종 확정 요청</div><div class="idx-arrow">보기 →</div></a>
+  </div>
+
+  <!-- SECTION 1: 한눈에 보기 (고정 공지) -->
+  <section class="section" id="sec-overview">
+    <article class="post-card">
+      <div class="post-head">
+        <span class="post-cat">카테고리 ① · 고정 공지</span>
+        <h2>아스트로골프 멤버십 전 상품 한눈에 보기 (반환형 5년 · 차감형 2년)</h2>
+        <div class="post-meta">중복 공지 제거 · 용어 통일(“차감형”) · 이미지 터치 시 확대</div>
+      </div>
+      <div class="post-body">
+        <p>안녕하세요, 아스트로골프 멤버십 안내 블로그입니다. 전국 400여 곳 제휴 골프장과 일본 관동 명문 4곳을 무기명 혜택으로 이용할 수 있는 아스트로골프 멤버십의 핵심 조건을 한눈에 정리했습니다.</p>
+
+        <figure class="fig" onclick="openLightbox('model_kimgahyeong.png')">
+          <img src="model_kimgahyeong.png" alt="KLPGA 김가형 프로 전속모델 공식 배너">
+          <figcaption class="fig-cap">
+            <span>전속모델 · KLPGA 김가형 프로 공식 배너</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <div class="video-card">
+          <img class="video-anim" id="promo-anim" src="user_video_preview.webp" alt="아스트로골프 소개 영상 38초 전체" onclick="openVideoFullscreen()">
+          <audio id="promo-audio" src="user_video_audio.m4a" preload="none"></audio>
+          <div class="video-cap">
+            <div>
+              <strong>아스트로골프 소개 영상 (38초)</strong>
+              <div style="font-size:11.5px; color:#b8c4db;">영상 터치 시 전체 화면 재생 · 발행 시 원본 MP4</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="sound-btn" id="sound-btn" onclick="togglePromoAudio()">🔇 소리</button>
+              <button type="button" class="sound-btn" onclick="openVideoFullscreen()">⛶ 크게</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="fig" onclick="openLightbox('cards_overview.jpg')">
+          <img src="cards_overview.jpg" alt="반환형 vs 차감형 실물 카드 비교">
+          <figcaption class="fig-cap">
+            <span>반환형(5년) vs 차감형(2년) 실물 카드 라인업</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig" onclick="openLightbox('green_fairway.png')">
+          <img src="green_fairway.png" alt="푸른 페어웨이 아침 전경">
+          <figcaption class="fig-cap">
+            <span>국내 명문 제휴 골프장 이미지 (연출)</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig" onclick="openLightbox('02_compare_table.png')">
+          <img src="02_compare_table.png" alt="한눈에 보는 전 상품 비교표">
+          <figcaption class="fig-cap">
+            <span>한눈에 보는 전 상품 비교표 (반환형 5년 · 차감형 2년)</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <div class="match-grid">
+          <div class="match-item">
+            <div class="who">법인 임원 접대 · 최대 할인</div>
+            <div class="pick">블랙스타 · 핑크스타 (반환형)</div>
+            <div class="why">만기 시 원금 반환 + 그린피 80% 할인, 연 40팀 넉넉한 이용.</div>
+          </div>
+          <div class="match-item">
+            <div class="who">실속형 4인 무기명 반환형</div>
+            <div class="pick">퍼플스타 (반환형)</div>
+            <div class="why">1억 2,000만 원 · 무기명 4인 · 그린피 50% 할인 · 총 150팀.</div>
+          </div>
+          <div class="match-item">
+            <div class="who">진입 비용 줄이고 주중 위주</div>
+            <div class="pick">골드스타 (차감형 2년)</div>
+            <div class="why">2,200만 원 · 주중 0원 · 총 30팀으로 가볍게 시작.</div>
+          </div>
+          <div class="match-item">
+            <div class="who">주중 + 주말 모두 넉넉하게</div>
+            <div class="pick">레드스타 (차감형 2년)</div>
+            <div class="why">4,400만 원 · 주중 0원 · 주말 4만 원 · 연 40팀 · 총 60팀.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 2: 반환형 5년 -->
+  <section class="section" id="sec-return">
+    <article class="post-card">
+      <div class="post-head">
+        <span class="post-cat">카테고리 ② · 반환형 5년</span>
+        <h2>만기 시 원금 반환, 반환형 멤버십 5년 등급별 비교</h2>
+        <div class="post-meta">블랙 · 핑크 · 퍼플 + 창립마감 한정(실버 · 블루 상세 카드 각 1회 배치)</div>
+      </div>
+      <div class="post-body">
+        <p>5년 만기 시 입회금 원금을 돌려받는 <strong>반환형 멤버십</strong>입니다. 장기적으로 꾸준히 라운드를 계획하시는 법인·개인 회원님께 가장 많이 선택받는 구성입니다.</p>
+
+        <div class="tier-grid three">
+          <div class="tier-card">
+            <div class="tier-top t-black">
+              <span class="tier-name">블랙스타</span>
+              <span class="tier-badge">반환형 5년</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-price">2억 5,000만 원</div>
+              <ul class="tier-list">
+                <li><span>회원 대우</span><strong>무기명 4인</strong></li>
+                <li><span>연회비</span><strong>720만 원</strong></li>
+                <li><span>그린피</span><strong style="color:var(--green)">80% 할인</strong></li>
+                <li><span>월 이용</span><strong>주중 2 · 주말 2팀</strong></li>
+                <li><span>연 이용</span><strong>주중 20 · 주말 20팀</strong></li>
+                <li><span>총 이용</span><strong>200팀</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-top t-pink">
+              <span class="tier-name">핑크스타</span>
+              <span class="tier-badge">반환형 5년</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-price">1억 3,000만 원</div>
+              <ul class="tier-list">
+                <li><span>회원 대우</span><strong>무기명 2인</strong></li>
+                <li><span>연회비</span><strong>300만 원</strong></li>
+                <li><span>그린피</span><strong style="color:var(--green)">80% 할인</strong></li>
+                <li><span>월 이용</span><strong>주중 2 · 주말 2팀</strong></li>
+                <li><span>연 이용</span><strong>주중 20 · 주말 20팀</strong></li>
+                <li><span>총 이용</span><strong>200팀</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-top t-purple">
+              <span class="tier-name">퍼플스타</span>
+              <span class="tier-badge">반환형 5년</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-price">1억 2,000만 원</div>
+              <ul class="tier-list">
+                <li><span>회원 대우</span><strong>무기명 4인</strong></li>
+                <li><span>연회비</span><strong>600만 원</strong></li>
+                <li><span>그린피</span><strong style="color:var(--green)">50% 할인</strong></li>
+                <li><span>월 이용</span><strong>주중 2 · 주말 1팀</strong></li>
+                <li><span>연 이용</span><strong>주중 18 · 주말 12팀</strong></li>
+                <li><span>총 이용</span><strong>150팀</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>실물 등급별 카드 (판매 중 3종)</strong> — 기존 블로그 블랙스타 카드 맨 위 오타(“아스트라골프 멤버쉽”)는 깔끔하게 잘라내고 정리했습니다. 카드를 누르시면 두 손가락 확대로 자세히 보실 수 있어요.
+        </div>
+
+        <div class="three-col">
+          <figure class="fig" onclick="openLightbox('card_black.jpg')">
+            <img src="card_black.jpg" alt="블랙스타 실물 카드 및 스펙">
+            <figcaption class="fig-cap">
+              <span>블랙스타 · 2.5억 · 무기명 4인</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+          <figure class="fig" onclick="openLightbox('card_pink.jpg')">
+            <img src="card_pink.jpg" alt="핑크스타 실물 카드 및 스펙">
+            <figcaption class="fig-cap">
+              <span>핑크스타 · 1.3억 · 무기명 2인</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+          <figure class="fig" onclick="openLightbox('card_purple.jpg')">
+            <img src="card_purple.jpg" alt="퍼플스타 실물 카드 및 스펙">
+            <figcaption class="fig-cap">
+              <span>퍼플스타 · 1.2억 · 무기명 4인</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <strong>실버 · 블루스타 (창립마감 기념 한정상품 · 본 사이트 기준 [마감])</strong> — 아스트로골프 공식 사이트(`astrogolf.imweb.me/82`)와 기존 블로그(`jjt75799`) 모두 <strong>마감</strong>으로 표시되어 있습니다. 보내주신 상세 안내 카드 2장은 중복 없이 이 자리에 한 번씩 참고용으로 배치해 두었습니다.
+        </div>
+
+        <div class="two-col">
+          <figure class="fig" onclick="openLightbox('silver_star.png')">
+            <img src="silver_star.png" alt="실버스타 상세 카드">
+            <figcaption class="fig-cap">
+              <span>실버스타 · 5,000만 원 · 무기명 2인</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+          <figure class="fig" onclick="openLightbox('blue_star.png')">
+            <img src="blue_star.png" alt="블루스타 상세 카드">
+            <figcaption class="fig-cap">
+              <span>블루스타 · 6,000만 원 · 무기명 4인</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 3: 차감형 2년 -->
+  <section class="section" id="sec-deduct">
+    <article class="post-card">
+      <div class="post-head">
+        <span class="post-cat">카테고리 ③ · 차감형 2년</span>
+        <h2>부담 줄이고 주중 0원, 차감형 멤버십 2년 안내</h2>
+        <div class="post-meta">골드스타 · 레드스타 (레드스타 상세 카드 1회 배치)</div>
+      </div>
+      <div class="post-body">
+        <p>초기 입회금 부담을 낮추고 <strong>2년 동안 정해진 횟수를 차감하며 이용하는 멤버십</strong>입니다. 용어는 블로그 전체에서 <strong>“차감형”</strong>으로 통일했습니다.</p>
+
+        <figure class="fig" onclick="openLightbox('deduct_2cards.png')" style="margin:12px 0;">
+          <img src="deduct_2cards.png" alt="차감형 2년 골드스타 레드스타 비교">
+          <figcaption class="fig-cap">
+            <span>2년 차감형 (골드스타 · 레드스타) 비교 배너</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig" onclick="openLightbox('green_putting.png')" style="margin:12px 0 18px;">
+          <img src="green_putting.png" alt="그린과 홀컵 클로즈업">
+          <figcaption class="fig-cap">
+            <span>퍼팅 그린 · 골드 림 홀컵 이미지 (연출)</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <div class="tier-grid two">
+          <div class="tier-card">
+            <div class="tier-top t-gold">
+              <span class="tier-name">골드스타</span>
+              <span class="tier-badge">주중 차감형</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-price">2,200만 원</div>
+              <ul class="tier-list">
+                <li><span>회원 대우</span><strong>무기명 4인</strong></li>
+                <li><span>그린피</span><strong style="color:var(--green)">주중 0원 · 주말 5만 원*</strong></li>
+                <li><span>월 이용</span><strong>주중 3팀</strong></li>
+                <li><span>총 이용</span><strong>30팀 (2년)</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-top t-red">
+              <span class="tier-name">레드스타</span>
+              <span class="tier-badge">멀티 차감형</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-price">4,400만 원</div>
+              <ul class="tier-list">
+                <li><span>회원 대우</span><strong>무기명 4인</strong></li>
+                <li><span>그린피</span><strong style="color:var(--green)">주중 0원 · 주말 4만 원</strong></li>
+                <li><span>월 이용</span><strong>주중 2팀 · 주말 2팀</strong></li>
+                <li><span>연 / 총 이용</span><strong>연 40팀 / 총 60팀</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <figure class="fig" style="max-width: 540px; margin-left: auto; margin-right: auto;" onclick="openLightbox('red_star.png')">
+          <img src="red_star.png" alt="레드스타 상세 카드">
+          <figcaption class="fig-cap">
+            <span>레드스타 상세 안내 카드 (연 40팀 · 총 60팀)</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>* 안내 사항:</strong> 차감형은 만기 시 입회금 반환이 없는 상품입니다. 골드스타 주말 요금·연회비 등 세부 조건은 계약서 기준으로 최종 안내드립니다.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 4: 신탁 · 제휴 · 법인 안내 (글 3편) -->
+  <section class="section" id="sec-trust">
+    <article class="post-card">
+      <div class="post-head">
+        <span class="post-cat">카테고리 ④ · 신탁 · 법인 안내 (글 3편)</span>
+        <h2>계약 전 꼭 확인하실 신뢰의 3가지 기준</h2>
+        <div class="post-meta">신탁 안전구조 · 제휴 골프장 · 법인 담당자 업무 지원</div>
+      </div>
+      <div class="post-body">
+        <figure class="fig" onclick="openLightbox('trust_3steps.png')">
+          <img src="trust_3steps.png" alt="말이 아닌 계약 구조로 확인하세요 3단계">
+          <figcaption class="fig-cap">
+            <span>신탁 안전구조 3단계 도식</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <figure class="fig" onclick="openLightbox('03_trust_card.png')">
+          <img src="03_trust_card.png" alt="신뢰의 3가지 기준">
+          <figcaption class="fig-cap">
+            <span>신뢰의 3가지 기준 요약 카드</span>
+            <span>터치해 확대</span>
+          </figcaption>
+        </figure>
+
+        <div class="sub-article">
+          <h3>글 4-1. 입회보증금 신탁 안전구조, 계약서에서 확인할 3가지</h3>
+          <p>고가 골프회원권은 화려한 홍보 문구보다 계약서 속 안전장치가 먼저입니다. 상담 시 아래 3가지를 서면으로 투명하게 확인해 드립니다.</p>
+          <ul class="check-list">
+            <li>신탁사 명칭 및 신탁계약 체결 사실 확인</li>
+            <li>우선수익권(신탁수익증권) 교부 여부 및 범위</li>
+            <li>만기 반환(반환형) · 횟수 차감(차감형) 및 중도해지 조건</li>
+          </ul>
+        </div>
+
+        <div class="sub-article">
+          <h3>글 4-2. 전국 400여 곳 제휴 골프장 &amp; 일본 관동 명문 4곳</h3>
+          <p>수도권 및 전국 400여 곳 제휴 골프장과 함께, 일본 관동 명문 4곳에서 VIP 회원 대우(멤버십 이용횟수 차감 가능)로 라운드를 즐기실 수 있습니다.</p>
+          <figure class="fig" onclick="openLightbox('japan_courses.jpg')" style="margin:12px 0;">
+            <img src="japan_courses.jpg" alt="일본 관동 명문 제휴 골프장 4곳 실제 사진">
+            <figcaption class="fig-cap">
+              <span>일본 제휴 4곳 (이시오카·신세이잔소·가시마노모리·미토)</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+          <figure class="fig" onclick="openLightbox('green_japan.png')" style="margin:12px 0;">
+            <img src="green_japan.png" alt="일본 관동 명문 골프장 분위기">
+            <figcaption class="fig-cap">
+              <span>일본 관동 명문 골프장 이미지 (연출)</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+          <div class="course-tags">
+            <span class="course-tag">이시오카</span>
+            <span class="course-tag">신세이잔소</span>
+            <span class="course-tag">가시마노모리</span>
+            <span class="course-tag">미토</span>
+          </div>
+          <p style="margin-top:12px; margin-bottom:0; font-size:14.5px; color:var(--text-sub);">추가 혜택: 조인·온라인 부킹 앱 <strong>‘골프하나’</strong> 프리미엄 회원등록 지원</p>
+        </div>
+
+        <div class="sub-article">
+          <h3>글 4-3. 법인 담당자를 위한 업무 지원 3가지</h3>
+          <p>구매 후 정산과 예약 관리가 번거롭지 않도록 법인 담당자님의 실무까지 함께 챙겨드립니다.</p>
+          <ul class="check-list">
+            <li>월별 · 분기별 멤버십 이용 내역 리포트 제공</li>
+            <li>법인 세무 · 비용처리(접대비·복리후생비) 기준 가이드 안내</li>
+            <li>1:1 전담 매니저 배정 및 일정 맞춤 부킹 케어</li>
+          </ul>
+        </div>
+
+        <div class="sub-article">
+          <h3>글 4-4. 관계사 안내 &amp; 안성 아스트로 GC 조성 추진 현황</h3>
+          <p>안성시 금광면에 프리미엄 골프클럽 <strong>‘안성 아스트로 GC’</strong> 조성이 추진 중입니다. 현재 <strong>조성 추진 단계</strong>이므로 이용 가능 시점 등은 아직 확정되지 않았으며, 최신 진행 현황은 상담 시 안내드립니다.</p>
+          <figure class="fig" onclick="openLightbox('affiliates_card.jpg')" style="margin:12px 0 0;">
+            <img src="affiliates_card.jpg" alt="아스트로골프 관계사 소개">
+            <figcaption class="fig-cap">
+              <span>관계사 소개 (오리우스파트너스·흥진네이처·골프하나)</span>
+              <span>터치해 확대</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 5: FAQ & 구비서류 -->
+  <section class="section" id="sec-faq">
+    <article class="post-card">
+      <div class="post-head">
+        <span class="post-cat">카테고리 ⑤ · 상담 · 자주 묻는 질문</span>
+        <h2>아스트로골프 멤버십 계약 전 FAQ</h2>
+        <div class="post-meta">질문을 누르면 답변이 열립니다</div>
+      </div>
+      <div class="post-body">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Q1. 반환형과 차감형은 어떻게 다른가요?</span>
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a"><strong>반환형(5년)</strong>은 만기 시 입회금 원금을 돌려받는 구조이며, <strong>차감형(2년)</strong>은 입회금 부담을 낮춘 대신 만기 반환 없이 정해진 이용 횟수를 차감하며 쓰는 방식입니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Q2. 무기명 4인은 누구와 함께 이용할 수 있나요?</span>
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">정해진 기명 회원 없이도 법인 임직원, 거래처 고객, 가족·지인 등 4인(핑크·실버스타는 2인) 기준으로 유연하게 이용할 수 있습니다. 세부 예약 규정은 계약서 기준으로 안내드립니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Q3. 차감형 연회비와 주말 그린피는 어떻게 적용되나요?</span>
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">레드스타는 주중 그린피 0원 · 주말 그린피 4만 원, 골드스타는 주중 0원 · 주말 5만 원(아스트로골프 본 사이트 공식 안내 기준)입니다. 연회비·예약 조건 등 최종 적용 기준은 상담 시 서면 비교표와 계약서로 정확히 확인해 드립니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Q4. 실버스타 · 블루스타는 지금도 가입할 수 있나요?</span>
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">아스트로골프 본 사이트(`astrogolf.imweb.me/82`)와 기존 블로그 기준 <strong>실버스타·블루스타는 모두 마감</strong> 상태입니다. 신규 가입 가능 등급은 반환형(블랙·핑크·퍼플스타)과 차감형(골드·레드스타)이며, 잔여 수량은 상담 시 바로 확인해 드립니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Q5. 가입할 때 어떤 서류가 필요한가요?</span>
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">개인은 <strong>신분증 사본 1부</strong>, 법인은 <strong>사업자등록증 사본 1부</strong>만 준비해 주시면 됩니다. 계약 진행 시 법인용 세무·비용처리 기준 안내도 함께 드립니다.</div>
+        </div>
+
+        <div class="docs-grid">
+          <div class="doc-box">
+            <strong>개인 가입 구비서류</strong>
+            <span>신분증 사본 1부</span>
+          </div>
+          <div class="doc-box">
+            <strong>법인 가입 구비서류</strong>
+            <span>사업자등록증 사본 1부</span>
+          </div>
+        </div>
+
+        <div class="prep-box">
+          <h3>상담 전에 이 3가지만 알려 주시면 훨씬 빨라요</h3>
+          <ol class="prep-list">
+            <li>한 달에 평균 몇 번 정도 라운드하시는지</li>
+            <li>주중과 주말 중 어느 쪽 비중이 큰지</li>
+            <li>개인 명의 / 법인 명의 여부와 함께 이용하실 인원</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-box" id="sec-contact">
+    <h2>맞춤 견적 · 서면 비교표 문의</h2>
+    <p>아스트로매니저가 계약서 기준으로 모든 금액과 이용 조건을 투명하게 안내해 드립니다.</p>
+    <a class="phone-slot" href="tel:1668-3263">1668-3263</a>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <a class="btn btn-gold" href="tel:1668-3263">📞 바로 전화 상담</a>
+      <a class="btn btn-ghost" href="#sec-overview">전 상품 비교표 보기</a>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a class="btn btn-ghost" href="#sec-overview">비교표 보기</a>
+    <a class="btn btn-gold" href="tel:1668-3263">📞 상담 1668-3263</a>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-bar">
+    <div class="zoom-controls">
+      <button class="zoom-btn" type="button" onclick="stepZoom(-0.5)" aria-label="축소">－</button>
+      <span class="zoom-label" id="zoom-label">100%</span>
+      <button class="zoom-btn" type="button" onclick="stepZoom(0.5)" aria-label="확대">＋</button>
+      <button class="zoom-btn" type="button" id="lb-sound-btn" style="display:none;" onclick="togglePromoAudio()">🔇 소리</button>
+      <button class="zoom-btn" type="button" onclick="resetZoom()">원래 크기</button>
+    </div>
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">닫기 ✕</button>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <img id="lightbox-img" src="" alt="확대 이미지">
+  </div>
+  <div class="lightbox-hint" id="lightbox-hint">두 손가락으로 확대·축소하거나, 두 번 터치 / 위 ＋ 버튼으로 크게 보세요</div>
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  function syncSoundButtons(isPlaying) {
+    const btn = document.getElementById('sound-btn');
+    const lbBtn = document.getElementById('lb-sound-btn');
+    [btn, lbBtn].forEach(b => {
+      if (!b) return;
+      b.classList.toggle('playing', isPlaying);
+      b.textContent = isPlaying ? '🔊 소리 끄기' : '🔇 소리';
+    });
+  }
+
+  function togglePromoAudio() {
+    const audio = document.getElementById('promo-audio');
+    if (!audio) return;
+    if (audio.paused) {
+      audio.currentTime = 0;
+      audio.play().then(() => {
+        syncSoundButtons(true);
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      syncSoundButtons(false);
+    }
+  }
+  const promoAudioEl = document.getElementById('promo-audio');
+  if (promoAudioEl) {
+    promoAudioEl.addEventListener('ended', () => syncSoundButtons(false));
+  }
+
+  // Interactive Zoom & Pan Lightbox (pinch + double-tap + drag + buttons)
+  const lb = document.getElementById('lightbox');
+  const stage = document.getElementById('lightbox-stage');
+  const lbImg = document.getElementById('lightbox-img');
+  const zoomLabel = document.getElementById('zoom-label');
+
+  let scale = 1, tx = 0, ty = 0;
+  let pointers = new Map();
+  let startDist = 0, startScale = 1, lastTap = 0;
+  let dragStartX = 0, dragStartY = 0, origTx = 0, origTy = 0;
+
+  function applyTransform() {
+    lbImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    zoomLabel.textContent = Math.round(scale * 100) + '%';
+  }
+
+  function resetZoom() {
+    scale = 1; tx = 0; ty = 0;
+    applyTransform();
+  }
+
+  function stepZoom(delta) {
+    scale = Math.min(4, Math.max(1, +(scale + delta).toFixed(2)));
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyTransform();
+  }
+
+  function openLightbox(src) {
+    const lbSound = document.getElementById('lb-sound-btn');
+    const lbHint = document.getElementById('lightbox-hint');
+    if (lbSound) lbSound.style.display = 'none';
+    if (lbHint) lbHint.textContent = '두 손가락으로 확대·축소하거나, 두 번 터치 / 위 ＋ 버튼으로 크게 보세요';
+    lbImg.style.width = '';
+    lbImg.style.height = '';
+    lbImg.src = src;
+    resetZoom();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openVideoFullscreen() {
+    const lbSound = document.getElementById('lb-sound-btn');
+    const lbHint = document.getElementById('lightbox-hint');
+    if (lbSound) {
+      lbSound.style.display = 'inline-block';
+      const audio = document.getElementById('promo-audio');
+      syncSoundButtons(audio ? !audio.paused : false);
+    }
+    if (lbHint) lbHint.textContent = '전체 화면 재생 중 · 위 [소리] 버튼으로 소리 켜기 / 끄기 · [닫기]로 돌아가기';
+    lbImg.style.width = '100%';
+    lbImg.style.height = '100%';
+    lbImg.style.objectFit = 'contain';
+    lbImg.src = 'user_video_preview.webp';
+    resetZoom();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lbImg.style.objectFit = '';
+    pointers.clear();
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1) {
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        if (scale > 1.05) resetZoom();
+        else { scale = 2.2; applyTransform(); }
+      }
+      lastTap = now;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      origTx = tx;
+      origTy = ty;
+    } else if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      startDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      startScale = scale;
+    }
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (startDist > 0) {
+        scale = Math.min(4, Math.max(1, startScale * (dist / startDist)));
+        if (scale === 1) { tx = 0; ty = 0; }
+        applyTransform();
+      }
+    } else if (pointers.size === 1 && scale > 1) {
+      tx = origTx + (e.clientX - dragStartX);
+      ty = origTy + (e.clientY - dragStartY);
+      applyTransform();
+    }
+  });
+
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size === 1) {
+      const rem = Array.from(pointers.values())[0];
+      dragStartX = rem.x;
+      dragStartY = rem.y;
+      origTx = tx;
+      origTy = ty;
+    }
+    if (pointers.size < 2) startDist = 0;
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+
+  // Highlight active section pill while scrolling
+  const pills = Array.from(document.querySelectorAll('.nav-pill'));
+  const sections = pills.map(p => document.querySelector(p.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => io.observe(s));
+  }
+</script>
+</body>
+</html>
