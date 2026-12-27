@@ -1025,8 +1025,12 @@
     margin-top: 6px;
   }
   @media (min-width: 540px) {
-    .inq-actions { flex-direction: row; }
-    .inq-actions .btn { flex: 1; }
+    .inq-actions { flex-direction: row; flex-wrap: wrap; }
+    .inq-actions .btn { flex: 1 1 calc(50% - 5px); }
+    .inq-actions .btn-kakao { flex-basis: 100%; }
+  }
+  @media (min-width: 820px) {
+    .inq-actions .btn { flex: 1 1 0; }
   }
   .inq-actions .btn {
     min-height: 52px;
@@ -1042,6 +1046,29 @@
     box-shadow: 0 2px 8px rgba(16, 30, 60, 0.06);
   }
   .btn-ghost-navy:active { background: #f2f5fb; }
+  .inq-actions .btn-kakao {
+    gap: 8px;
+    background: #FEE500;
+    color: #191919;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(254, 229, 0, 0.32), inset 0 0 0 1px rgba(25, 25, 25, 0.06);
+    transition: transform 0.12s, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .inq-actions .btn-kakao:hover {
+    background: #F7DD00;
+    box-shadow: 0 5px 14px rgba(254, 229, 0, 0.46), inset 0 0 0 1px rgba(25, 25, 25, 0.08);
+  }
+  .inq-actions .btn-kakao:active { background: #EFD300; transform: scale(0.98); }
+  .inq-actions .btn-kakao:focus-visible { outline: 2px solid #191919; outline-offset: 2px; }
+  .icon-kakao {
+    display: block;
+    flex: none;
+    width: 19px;
+    height: 19px;
+  }
+  @media (max-width: 360px) {
+    .inq-actions .btn { font-size: 15px; padding-left: 14px; padding-right: 14px; }
+  }
   .post-body .inq-helper {
     margin: 12px 0 0;
     font-size: 12.5px;
@@ -1682,8 +1709,9 @@
           <div class="inq-actions">
             <button type="button" class="btn btn-gold" id="inq-copy-btn">문의 내용 복사하기</button>
             <a class="btn btn-ghost-navy" id="inq-sms-btn" href="sms:1668-3263">문자로 보내기</a>
+            <a class="btn btn-kakao" id="inq-kakao-btn" href="https://open.kakao.com/o/sZLbnn3i" target="_blank" rel="noopener noreferrer"><svg class="icon-kakao" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8C6.7 2.8 2.5 6.2 2.5 10.4c0 2.4 1.5 4.5 3.8 5.9l-1.1 3.9c-.1.4.3.7.6.4l4.1-2.8c.7.1 1.4.2 2.1.2 5.3 0 9.5-3.4 9.5-7.6S17.3 2.8 12 2.8z"/></svg><span>카카오톡으로 상담하기</span></a>
           </div>
-          <p class="inq-helper">1668 대표번호는 통신사에 따라 문자가 안 될 수 있어요. 전화 상담(<a href="tel:1668-3263">1668-3263</a>) 또는 내용 복사 후 문자·카톡으로 보내 주세요.</p>
+          <p class="inq-helper">카카오톡 버튼은 바로 채팅이 열리며, 내용을 적고 누르면 복사되어 카톡방에 붙여넣기만 하면 돼요. 1668 대표번호는 통신사에 따라 문자가 안 될 수 있으니 카카오톡 또는 전화(<a href="tel:1668-3263">1668-3263</a>)가 가장 빠릅니다.</p>
         </form>
       </div>
     </article>
@@ -1914,6 +1942,7 @@
   const group = document.getElementById('inq-interest-group');
   const copyBtn = document.getElementById('inq-copy-btn');
   const smsBtn = document.getElementById('inq-sms-btn');
+  const kakaoBtn = document.getElementById('inq-kakao-btn');
   const toast = document.getElementById('inquiry-toast');
   let toastTimer = null;
 
@@ -1929,11 +1958,18 @@
   function buildSummary() {
     const region = (regionEl.value || '').trim();
     const message = (msgEl.value || '').trim();
+    const items = selectedItems();
     const lines = ['[아스트로골프 상담 문의]'];
     if (region) lines.push(`· 관심지역: ${region}`);
-    lines.push(`· 관심상품: ${selectedItems().join(' / ')}`);
+    if (items.length) lines.push(`· 관심상품: ${items.join(' / ')}`);
     if (message) lines.push(`· 문의내용: ${message.replace(/\r?\n+/g, ' / ')}`);
     return lines.join('\n');
+  }
+
+  function hasAnyInput() {
+    return (regionEl.value || '').trim() !== ''
+      || (msgEl.value || '').trim() !== ''
+      || selectedItems().length > 0;
   }
 
   function smsHref() {
@@ -1959,12 +1995,12 @@
     return false;
   }
 
-  function showToast(text) {
+  function showToast(text, duration) {
     if (!toast) return;
     toast.textContent = text;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), duration || 3600);
   }
 
   function fallbackCopy(text) {
@@ -2016,6 +2052,16 @@
   smsBtn.addEventListener('click', (e) => {
     if (!validate()) { e.preventDefault(); return; }
     smsBtn.setAttribute('href', smsHref());
+  });
+
+  // 카카오톡: never block the link — content (if any) is copied, the chat opens regardless.
+  kakaoBtn.addEventListener('click', async () => {
+    clearError();
+    if (!hasAnyInput()) return;
+    const ok = await copyText(buildSummary());
+    showToast(ok
+      ? '문의 내용을 복사했어요! 열린 카톡방에 붙여넣기 해 주세요.'
+      : '카톡방에서 문의 내용을 직접 적어 주세요.', 4500);
   });
 
   // Gentle scroll reveal for the 상담 예약 section
