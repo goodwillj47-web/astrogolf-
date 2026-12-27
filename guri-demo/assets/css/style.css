@@ -275,32 +275,95 @@ a[href^="tel:"]{white-space:nowrap}
 .center-card .text-link{align-self:flex-start}
 
 /* ---------- Symptom finder + departments ---------- */
-.symptom-box{margin-bottom:36px; padding:32px; background:var(--teal-100); border-radius:18px}
+.symptom-box{position:relative; margin-bottom:36px; padding:32px; background:linear-gradient(180deg,#ECF3F2 0%, var(--teal-100) 100%); border:1px solid #C9DAD7; border-radius:18px}
 .symptom-head h3{font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--navy); line-height:1.35}
 .symptom-head p{margin-top:5px; font-size:14.5px; color:#3F5C60}
 .symptom-pills{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:20px}
-.symptom-pill{display:flex; flex-direction:column; gap:2px; padding:14px 16px; text-align:left; font-size:15.5px; font-weight:700; line-height:1.35; color:var(--navy); background:#fff; border:1px solid #C9DAD7; border-radius:12px; cursor:pointer; transition:background .15s, border-color .15s, color .15s, transform .15s}
-.symptom-pill small{font-size:12.5px; font-weight:500; color:var(--muted)}
-.symptom-pill:hover{border-color:var(--teal); transform:translateY(-2px)}
+.symptom-pill{position:relative; display:flex; flex-direction:column; align-items:flex-start; padding:14px 32px 14px 16px; text-align:left; font-size:15.5px; line-height:1.35; color:var(--navy); background:#fff; border:1px solid #C9DAD7; border-radius:13px; cursor:pointer; transition:background .18s, border-color .18s, color .18s, transform .18s, box-shadow .18s; -webkit-tap-highlight-color:transparent}
+.symptom-pill-en{display:block; font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); line-height:1.4}
+.symptom-pill-title{display:block; margin-top:2px; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.35; color:var(--navy)}
+.symptom-pill-sub{display:block; margin-top:1px; font-size:12.5px; font-weight:500; line-height:1.45; color:var(--muted)}
+.symptom-pill-arrow{position:absolute; right:11px; top:15px; width:15px; height:15px; color:#9DB1AF; transform:rotate(-90deg); transition:transform .18s, color .18s}
+.symptom-pill:hover{border-color:var(--teal); transform:translateY(-2px); box-shadow:0 10px 22px rgba(19,38,74,.09)}
+.symptom-pill:hover .symptom-pill-arrow{color:var(--teal)}
 .symptom-pill--checkup{border-color:#D9C08B; background:#FFFDF8}
-.symptom-pill.is-active{background:var(--navy); border-color:var(--navy); color:#fff}
-.symptom-pill.is-active small{color:rgba(255,255,255,.75)}
-.symptom-result{min-height:96px; margin-top:16px; padding:22px 24px; background:#fff; border:1px solid #C9DAD7; border-radius:14px}
-.symptom-empty{font-size:15px; line-height:1.6; color:var(--muted)}
-.symptom-result-top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
-.symptom-dept{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.symptom-dept-tag{padding:4px 10px; font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--teal); background:var(--teal-100); border-radius:999px}
-.symptom-dept-name{font-size:21px; font-weight:700; letter-spacing:-.02em; color:var(--navy); line-height:1.35}
-.symptom-docs{font-size:14.5px; color:var(--muted)}
-.symptom-docs strong{color:var(--navy)}
-.symptom-items{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
-.symptom-items li{padding:6px 11px; font-size:13.5px; line-height:1.4; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px}
-.symptom-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px}
+.symptom-pill--checkup .symptom-pill-en{color:var(--champagne-ink)}
+.symptom-pill.is-active{background:var(--navy); border-color:var(--navy); box-shadow:0 14px 28px rgba(19,38,74,.22)}
+.symptom-pill.is-active .symptom-pill-title{color:#fff}
+.symptom-pill.is-active .symptom-pill-sub{color:rgba(255,255,255,.74)}
+.symptom-pill.is-active .symptom-pill-en{color:#D8BF8D}
+.symptom-pill.is-active .symptom-pill-arrow{color:var(--champagne)}
+
+/* curtain reveal (desktop) / bottom sheet (mobile) */
+.symptom-reveal{display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.22,.8,.24,1)}
+.symptom-reveal.is-open{grid-template-rows:1fr}
+.symptom-reveal-inner{min-height:0; overflow:hidden}
+.sym-panel{position:relative; margin-top:16px; padding:26px 28px 24px; background:#fff; border:1px solid #C9DAD7; border-radius:16px; box-shadow:0 12px 30px rgba(19,38,74,.10); outline:none; opacity:0; transform:translateY(-14px); transition:opacity .26s ease, transform .32s ease}
+.symptom-reveal.is-open .sym-panel{opacity:1; transform:none; transition:opacity .36s ease .08s, transform .5s cubic-bezier(.22,.8,.24,1) .06s}
+.sym-panel::before{content:""; position:absolute; left:0; top:0; width:100%; height:3px; border-radius:16px 16px 0 0; background:linear-gradient(90deg, var(--navy) 0%, var(--teal) 55%, var(--champagne) 100%)}
+.sym-chrome{position:static}
+.sym-handle{display:none}
+.sym-close{position:absolute; top:16px; right:16px; z-index:3; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); background:var(--bg); color:var(--navy); border-radius:50%; font-size:16px; cursor:pointer; transition:background .15s, border-color .15s}
+.sym-close:hover{background:#fff; border-color:var(--navy)}
+.sym-content.is-enter{animation:symSwap .34s cubic-bezier(.22,.8,.24,1) both}
+@keyframes symSwap{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+.sym-top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; padding-right:48px}
+.sym-eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--teal)}
+.sym-title{margin-top:5px; font-size:28px; font-weight:700; letter-spacing:-.025em; line-height:1.25; color:var(--navy)}
+.sym-sub{margin-top:3px; font-size:15.5px; font-weight:500; line-height:1.5; color:#3F5C60}
+.sym-depts{display:flex; flex-wrap:wrap; gap:8px}
+.sym-dept-pill{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; font-size:14px; font-weight:700; line-height:1.3; color:#fff; background:var(--navy); border-radius:999px; box-shadow:0 8px 18px rgba(19,38,74,.18); white-space:nowrap}
+.sym-dept-pill-dot{width:6px; height:6px; flex:none; border-radius:50%; background:var(--champagne)}
+.sym-hours-note{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-top:13px; font-size:13px; line-height:1.55; color:var(--muted)}
+.sym-hours-note .ico{width:15px; height:15px; color:var(--teal)}
+.sym-hours-note strong{font-weight:600; color:var(--ink)}
+.sym-hours-sep{color:var(--line-strong)}
+
+.sym-block{margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
+.sym-block-title{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; line-height:1.4; color:var(--teal)}
+.sym-block-count{display:inline-block; padding:1px 8px; font-size:11.5px; font-weight:700; letter-spacing:0; color:var(--navy); background:var(--champagne-soft); border-radius:999px}
+.sym-items{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.sym-items li{padding:7px 12px; font-size:13.5px; line-height:1.4; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px}
+
+.sym-doc-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; margin-top:12px}
+.sym-doc{display:flex; align-items:center; gap:14px; padding:14px 16px; background:#FBFCFC; border:1px solid var(--line); border-radius:14px; transition:border-color .18s, box-shadow .18s, background .18s}
+.sym-doc:hover{background:#fff; border-color:#C9BFA9; box-shadow:var(--shadow-sm)}
+.sym-doc-photo{flex:none; width:72px; height:72px; border-radius:50%; overflow:hidden; background:#EDF0F3; box-shadow:0 0 0 2px #fff, 0 0 0 4px #DCE7E5}
+.sym-doc-photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+.sym-doc-info{flex:1; min-width:0}
+.sym-doc-name{font-size:18px; font-weight:700; letter-spacing:-.02em; line-height:1.3; color:var(--navy)}
+.sym-doc-name small{margin-left:3px; font-size:13px; font-weight:600; color:var(--muted)}
+.sym-doc-role{margin-top:5px}
+.sym-doc-role-chip{display:inline-block; padding:3px 10px; font-size:12.5px; font-weight:700; line-height:1.4; color:var(--teal); background:var(--teal-100); border-radius:999px}
+.sym-doc-specialty{margin-top:6px; font-size:12.5px; line-height:1.5; color:var(--muted)}
+.sym-doc-link{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:0; border:0; background:none; font-size:13px; font-weight:700; line-height:1.4; color:var(--navy); cursor:pointer}
+.sym-doc-link .ico{width:14px; height:14px; transition:transform .15s}
+.sym-doc-link:hover{color:var(--teal)}
+.sym-doc-link:hover .ico{transform:translateX(3px)}
+
+.sym-center-card{display:flex; align-items:center; gap:14px; margin-top:12px; padding:16px 18px; background:#FFFDF8; border:1px solid #E7D8B8; border-radius:14px}
+.sym-center-icon{flex:none; width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:var(--champagne-soft); color:#8A6A28; font-size:21px}
+.sym-center-name{font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.35; color:var(--navy)}
+.sym-center-desc{margin-top:3px; font-size:13px; line-height:1.5; color:var(--muted)}
+
+.sym-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line)}
+.sym-go{min-width:250px}
+.sym-actions .btn .ico{width:17px; height:17px}
+.sym-actions .sym-go .ico{transition:transform .15s}
+.sym-actions .sym-go:hover .ico{transform:translateX(3px)}
+.sym-backdrop{display:none}
 
 .dept-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
 .dept-card{display:flex; flex-direction:column; padding:22px 20px 20px; background:#fff; border:1px solid var(--line); border-radius:14px; transition:border-color .2s, box-shadow .2s, transform .2s}
 .dept-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-sm); border-color:#C9BFA9}
 .dept-card.is-related{border-color:var(--teal); box-shadow:0 0 0 2px rgba(30,95,99,.2)}
+.dept-card.is-flash{animation:deptFlash 2.4s cubic-bezier(.22,.8,.24,1) both}
+@keyframes deptFlash{
+  0%{box-shadow:0 0 0 0 rgba(194,161,92,.9), 0 0 0 3px rgba(30,95,99,.35); transform:translateY(-4px)}
+  40%{box-shadow:0 0 0 7px rgba(194,161,92,.32), 0 0 0 3px rgba(30,95,99,.35); transform:translateY(-4px)}
+  100%{box-shadow:0 0 0 2px rgba(30,95,99,.2); transform:none}
+}
 .dept-en{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--teal)}
 .dept-card h3{margin-top:6px; font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--navy); line-height:1.35}
 .dept-desc{margin-top:6px; min-height:40px; font-size:13.5px; line-height:1.5; color:var(--muted)}
@@ -555,9 +618,12 @@ a[href^="tel:"]{white-space:nowrap}
   .quick-title{font-size:15.5px}
   .quick-sub{font-size:12.5px}
   .symptom-box{padding:22px 18px}
-  .symptom-pills{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
-  .symptom-pill{padding:12px 13px; font-size:14.5px}
-  .symptom-result{padding:18px 16px}
+  .symptom-pills{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px}
+  .symptom-pill{padding:12px 24px 12px 13px}
+  .symptom-pill-en{font-size:10px}
+  .symptom-pill-title{margin-top:1px; font-size:clamp(13.5px,4.05vw,15.5px)}
+  .symptom-pill-sub{font-size:12px}
+  .symptom-pill-arrow{right:9px; top:14px; width:14px; height:14px}
   .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
   .dept-grid .dept-card:last-child{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr}
@@ -634,6 +700,27 @@ a[href^="tel:"]{white-space:nowrap}
   .modal-body{padding:16px 18px 20px}
   .profile-photo{width:92px}
 }
+@media (max-width:768px){
+  html.sym-lock{overflow:hidden}
+  .sym-backdrop{display:block; position:fixed; inset:0; z-index:105; background:rgba(9,18,36,.54); opacity:0; pointer-events:none; transition:opacity .36s ease}
+  .sym-backdrop.is-open{opacity:1; pointer-events:auto}
+  .symptom-reveal{position:fixed; left:0; right:0; bottom:0; z-index:110; display:block; grid-template-rows:none; visibility:hidden; pointer-events:none; transition:visibility 0s linear .5s}
+  .symptom-reveal.is-open{visibility:visible; pointer-events:auto; transition:visibility 0s linear 0s}
+  .symptom-reveal-inner{display:block; overflow:visible; min-height:0}
+  .sym-panel{margin:0; padding:0; max-height:min(88dvh,820px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; border:0; border-radius:22px 22px 0 0; box-shadow:0 -18px 48px rgba(4,12,28,.32); opacity:1; transform:translateY(102%); transition:transform .4s cubic-bezier(.4,0,.2,1); will-change:transform}
+  .symptom-reveal.is-open .sym-panel{transform:translateY(0); transition:transform .54s cubic-bezier(.32,.72,0,1)}
+  .sym-panel.is-dragging{transition:none !important}
+  .sym-panel::before{border-radius:22px 22px 0 0}
+  .sym-chrome{position:sticky; top:0; z-index:5; height:0}
+  .sym-handle{display:block; position:absolute; top:10px; left:50%; width:44px; height:4px; margin-left:-22px; border-radius:999px; background:#D6D0C2}
+  .sym-close{top:14px; right:14px}
+  .sym-content{padding:22px 22px 0}
+  .sym-top{flex-direction:column; align-items:flex-start; gap:12px; padding-right:46px}
+  .sym-title{font-size:26px}
+  .sym-doc-list{grid-template-columns:1fr}
+  .sym-actions{display:grid; grid-template-columns:1fr; gap:8px; margin:20px -22px 0; padding:14px 22px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; position:sticky; bottom:0; z-index:4}
+  .sym-go,.sym-tel{width:100%; min-width:0}
+}
 @media (max-width:350px){
   .hero h1{font-size:26px}
   .hero-actions{grid-template-columns:1fr}
@@ -644,6 +731,13 @@ a[href^="tel:"]{white-space:nowrap}
   .hero-card-date{font-size:17px}
   .hero-card-foot{grid-template-columns:1fr}
   .hero-card-phone{flex-direction:row; justify-content:space-between; align-items:center; gap:8px}
+  .symptom-box{padding:20px 14px}
+  .symptom-pills{gap:7px}
+  .symptom-pill{padding:11px 22px 11px 11px}
+  .symptom-pill-en{font-size:9.5px; letter-spacing:.07em}
+  .symptom-pill-title{font-size:13.5px}
+  .symptom-pill-sub{font-size:11.5px}
+  .symptom-pill-arrow{right:8px; top:13px; width:13px; height:13px}
 }
 @media (max-width:380px){
   .hero-actions .btn--lg{font-size:13.5px}

@@ -206,65 +206,384 @@
   window.setInterval(updateStatus, 30000);
 
   /* =========================================================
-     4. Symptom finder
+     4. Symptom finder — bottom sheet (mobile) / curtain panel (desktop)
      ========================================================= */
   var SYMPTOMS = {
-    head: { label: '머리 / 뇌', depts: [{ id: 'dept-neuro', name: '신경외과' }], docs: '조성대', items: ['만성 두통 · 편두통', '어지럼증 · 이석증', '뇌혈관 질환 검사'], link: '#dept-neuro', linkLabel: '신경외과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    neck: { label: '목 / 어깨', depts: [{ id: 'dept-neuro', name: '신경외과' }, { id: 'dept-ortho', name: '정형외과' }], docs: '조성대 · 진현기', items: ['목 디스크', '오십견 · 회전근개', '신경차단술 · 도수치료'], link: '#dept-neuro', linkLabel: '신경외과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    chest: { label: '가슴 / 호흡기', depts: [{ id: 'dept-internal', name: '내과' }], docs: '김효선 · 윤선빈', items: ['감기 · 독감 · 폐렴', '천식 · 만성폐쇄성폐질환', '고혈압 · 심장 초음파'], link: '#dept-internal', linkLabel: '내과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    waist: { label: '허리 / 척추', depts: [{ id: 'dept-neuro', name: '신경외과' }, { id: 'dept-ortho', name: '정형외과' }], docs: '조성대 · 진현기', items: ['허리 디스크', '척추관 협착증', '도수 · 운동 치료'], link: '#dept-ortho', linkLabel: '정형외과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    anus: { label: '항문 / 대장', depts: [{ id: 'dept-surgery', name: '외과' }], docs: '안훈', items: ['치질 · 항문 질환', '대장항문 질환', '복강경 · 일반외과 수술'], link: '#dept-surgery', linkLabel: '외과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    stomach: { label: '복부 / 소화기', depts: [{ id: 'dept-internal', name: '내과' }, { id: 'dept-surgery', name: '외과' }], docs: '김효선 · 윤선빈 · 안훈', items: ['위 · 대장 수면내시경', '위염 · 역류성 식도염', '담낭 · 충수염'], link: '#dept-internal', linkLabel: '내과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    joint: { label: '손발 / 관절', depts: [{ id: 'dept-ortho', name: '정형외과' }], docs: '진현기', items: ['퇴행성 관절염', '인공관절 · 관절내시경', '골절 · 스포츠 손상'], link: '#dept-ortho', linkLabel: '정형외과 안내 보기', tel: '0315100070', telLabel: '대표전화 031-510-0070' },
-    checkup: { label: '종합검진', depts: [{ id: 'checkup', name: '종합검진센터' }], docs: '종합건강검진센터', items: ['국가건강검진 (일반 · 암)', '종합 정밀검진', '특화 검진 (남 · 여)'], link: '#checkup', linkLabel: '종합검진 프로그램 보기', tel: '07077124141', telLabel: '검진센터 070-7712-4141' }
+    head: {
+      title: '머리 / 뇌', sub: '두통, 어지러움',
+      depts: [{ id: 'dept-neuro', name: '신경외과', clinic: true }],
+      doctors: ['jo-seongdae'],
+      items: ['만성 두통 · 편두통', '어지럼증 · 이석증', '뇌혈관 질환 검사'],
+      go: '#dept-neuro', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    neck: {
+      title: '목 / 어깨', sub: '디스크, 오십견',
+      depts: [{ id: 'dept-neuro', name: '신경외과', clinic: true }, { id: 'dept-ortho', name: '정형외과', clinic: true }],
+      doctors: ['jo-seongdae', 'jin-hyeongi'],
+      items: ['목 디스크', '오십견 · 회전근개', '신경차단술 · 도수치료'],
+      go: '#dept-neuro', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    chest: {
+      title: '가슴 / 호흡기', sub: '기침, 가슴통증',
+      depts: [{ id: 'dept-internal', name: '내과', clinic: true }],
+      doctors: ['kim-hyoseon', 'yun-seonbin'],
+      items: ['감기 · 독감 · 폐렴', '천식 · 만성폐쇄성폐질환', '고혈압 · 심장 초음파'],
+      go: '#dept-internal', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    waist: {
+      title: '허리 / 척추', sub: '요통, 디스크',
+      depts: [{ id: 'dept-neuro', name: '신경외과', clinic: true }, { id: 'dept-ortho', name: '정형외과', clinic: true }],
+      doctors: ['jo-seongdae', 'jin-hyeongi'],
+      items: ['허리 디스크', '척추관 협착증', '도수 · 운동 치료'],
+      go: '#dept-ortho', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    anus: {
+      title: '항문 / 대장', sub: '치질, 대장질환',
+      depts: [{ id: 'dept-surgery', name: '외과', clinic: true }],
+      doctors: ['an-hun'],
+      items: ['치질 · 항문 질환', '대장항문 질환', '복강경 · 일반외과 수술'],
+      go: '#dept-surgery', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    stomach: {
+      title: '복부 / 소화기', sub: '복통, 소화불량',
+      depts: [{ id: 'dept-internal', name: '내과', clinic: true }, { id: 'dept-surgery', name: '외과', clinic: true }],
+      doctors: ['kim-hyoseon', 'yun-seonbin', 'an-hun'],
+      items: ['위 · 대장 수면내시경', '위염 · 역류성 식도염', '담낭 · 충수염'],
+      go: '#dept-internal', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    joint: {
+      title: '손발 / 관절', sub: '관절염, 골절',
+      depts: [{ id: 'dept-ortho', name: '정형외과', clinic: true }],
+      doctors: ['jin-hyeongi'],
+      items: ['퇴행성 관절염', '인공관절 · 관절내시경', '골절 · 스포츠 손상'],
+      go: '#dept-ortho', goLabel: '상세 진료과 바로가기',
+      tel: '0315100070', telLabel: '대표전화 031-510-0070'
+    },
+    checkup: {
+      title: '종합검진', sub: '정기검진, 암검진',
+      depts: [{ id: 'checkup', name: '종합검진센터', clinic: false }],
+      doctors: [],
+      center: { name: '종합건강검진센터', desc: '국가건강검진(일반·암) · 종합정밀검진 · 남·여 특화검진' },
+      items: ['국가건강검진 (일반 · 암)', '종합 정밀검진', '특화 검진 (남 · 여)'],
+      note: '검진 예약·상담 · 검진센터 070-7712-4141~2',
+      go: '#checkup', goLabel: '종합검진 프로그램 보기',
+      tel: '07077124141', telLabel: '검진센터 070-7712-4141'
+    }
   };
 
-  var symptomResult = $('#symptomResult');
+  var symReveal = $('#symptomReveal');
+  var symPanel = $('#symPanel');
+  var symBackdrop = $('#symBackdrop');
+  var symResult = $('#symptomResult');
+  var symClose = $('#symClose');
   var symptomPills = $$('.symptom-pill');
+  var symOpen = false;
+  var symCurrent = null;
+  var symLastPill = null;
+  var symMobileQuery = window.matchMedia('(max-width: 768px)');
+  var symReduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function renderSymptom(key) {
-    var s = SYMPTOMS[key];
-    if (!s || !symptomResult) return;
-    var deptNames = s.depts.map(function (d) { return d.name; }).join(' · ');
-    var html = '' +
-      '<div class="symptom-result-top">' +
-        '<div class="symptom-dept">' +
-          '<span class="symptom-dept-tag">' + s.label + '</span>' +
-          '<span class="symptom-dept-name">' + deptNames + '</span>' +
+  function isMobileSheet() { return symMobileQuery.matches; }
+  function prefersReducedMotion() { return symReduceQuery.matches; }
+
+  function symDocCardHtml(id) {
+    var d = DOCTORS[id];
+    if (!d) return '';
+    return '' +
+      '<article class="sym-doc">' +
+        '<span class="sym-doc-photo"><img src="' + d.img + '" alt="' + d.name + ' ' + d.role + '" width="96" height="96" loading="lazy" decoding="async"></span>' +
+        '<div class="sym-doc-info">' +
+          '<p class="sym-doc-name">' + d.name + ' <small>' + d.role + '</small></p>' +
+          '<p class="sym-doc-role"><span class="sym-doc-role-chip">' + d.dept + '</span></p>' +
+          '<p class="sym-doc-specialty">' + d.specialty + '</p>' +
+          '<button class="sym-doc-link" type="button" data-doctor="' + id + '">약력 보기 ' + ICO('arrow') + '</button>' +
         '</div>' +
-        '<p class="symptom-docs">담당 <strong>' + s.docs + '</strong></p>' +
-      '</div>' +
-      '<ul class="symptom-items">' + s.items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
-      '<div class="symptom-actions">' +
-        '<a class="text-link" href="' + s.link + '">' + s.linkLabel + ' ' + ICO('arrow') + '</a>' +
-        '<a class="btn btn--navy btn--sm" href="tel:' + s.tel + '">' + ICO('phone') + '<span>' + s.telLabel + '</span></a>' +
-      '</div>';
-    symptomResult.innerHTML = html;
+      '</article>';
+  }
 
+  function symContentHtml(key) {
+    var s = SYMPTOMS[key];
+    var deptPills = s.depts.map(function (d) {
+      return '<span class="sym-dept-pill"><span class="sym-dept-pill-dot" aria-hidden="true"></span>' + d.name + (d.clinic ? ' 주간진료' : '') + '</span>';
+    }).join('');
+    var hasClinic = s.depts.some(function (d) { return d.clinic; });
+    var noteHtml = '';
+    if (hasClinic) {
+      noteHtml = '<p class="sym-hours-note">' + ICO('clock') +
+        '<span>주간 외래 <strong class="num">평일 09:00–18:00 · 토요일 09:00–13:00</strong><span class="sym-hours-sep"> · </span>야간·공휴일은 본관 1층 야간진료실</span></p>';
+    } else if (s.note) {
+      noteHtml = '<p class="sym-hours-note">' + ICO('clipboard') + '<span>' + s.note + '</span></p>';
+    }
+
+    var html = '' +
+      '<div class="sym-top">' +
+        '<div class="sym-head">' +
+          '<p class="sym-eyebrow">증상별 진료 안내</p>' +
+          '<h4 class="sym-title" id="symPanelTitle">' + s.title + '</h4>' +
+          '<p class="sym-sub">' + s.sub + '</p>' +
+        '</div>' +
+        '<div class="sym-depts" aria-label="관련 진료과">' + deptPills + '</div>' +
+      '</div>' +
+      noteHtml +
+      '<div class="sym-block">' +
+        '<h5 class="sym-block-title">이런 경우 확인해 보세요</h5>' +
+        '<ul class="sym-items">' + s.items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+
+    if (s.doctors && s.doctors.length) {
+      html += '<div class="sym-block">' +
+        '<h5 class="sym-block-title">담당 전문의 <span class="sym-block-count">' + s.doctors.length + '인</span></h5>' +
+        '<div class="sym-doc-list">' + s.doctors.map(symDocCardHtml).join('') + '</div>' +
+      '</div>';
+    } else if (s.center) {
+      html += '<div class="sym-block">' +
+        '<h5 class="sym-block-title">담당 센터</h5>' +
+        '<div class="sym-center-card">' +
+          '<span class="sym-center-icon">' + ICO('clipboard') + '</span>' +
+          '<div><p class="sym-center-name">' + s.center.name + '</p><p class="sym-center-desc">' + s.center.desc + '</p></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    html += '<div class="sym-actions">' +
+      '<a class="btn btn--navy sym-go" href="' + s.go + '" data-sym-go="' + s.go.replace('#', '') + '" data-sym-key="' + key + '">' + s.goLabel + ' ' + ICO('arrow') + '</a>' +
+      '<a class="btn btn--outline-navy sym-tel" href="tel:' + s.tel + '">' + ICO('phone') + '<span>' + s.telLabel + '</span></a>' +
+      '</div>';
+    return html;
+  }
+
+  function setPillState(key) {
+    symptomPills.forEach(function (p) {
+      var on = p.getAttribute('data-sym') === key;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateRelatedDepts(key) {
+    var s = key ? SYMPTOMS[key] : null;
     $$('.dept-card').forEach(function (card) {
-      var related = s.depts.some(function (d) { return d.id === card.id; });
+      var related = !!(s && s.depts.some(function (d) { return d.id === card.id; }));
       card.classList.toggle('is-related', related);
     });
+  }
+
+  function renderSym(key) {
+    if (!symResult || !SYMPTOMS[key]) return;
+    symResult.innerHTML = symContentHtml(key);
+    symResult.classList.remove('is-enter');
+    void symResult.offsetWidth;
+    symResult.classList.add('is-enter');
+  }
+
+  function openSym(key, pill) {
+    if (!symReveal || !SYMPTOMS[key]) return;
+    symCurrent = key;
+    if (pill) symLastPill = pill;
+    renderSym(key);
+    setPillState(key);
+    updateRelatedDepts(key);
+    document.documentElement.setAttribute('data-symptom', key);
+    if (symOpen) return;
+    symOpen = true;
+    symReveal.removeAttribute('inert');
+    symReveal.setAttribute('aria-hidden', 'false');
+    if (symPanel) {
+      symPanel.setAttribute('aria-modal', isMobileSheet() ? 'true' : 'false');
+      symPanel.scrollTop = 0;
+      symPanel.classList.remove('is-dragging');
+      symPanel.style.transform = '';
+    }
+    if (isMobileSheet() && symBackdrop) symBackdrop.classList.add('is-open');
+    if (isMobileSheet()) document.documentElement.classList.add('sym-lock');
+    symReveal.classList.add('is-open');
+    document.documentElement.setAttribute('data-sym-open', 'true');
+    if (isMobileSheet()) {
+      if (symClose) window.setTimeout(function () {
+        if (!symOpen) return;
+        try { symClose.focus({ preventScroll: true }); } catch (e) { symClose.focus(); }
+      }, 80);
+    } else {
+      window.setTimeout(function () {
+        if (!symOpen || !symReveal) return;
+        var r = symReveal.getBoundingClientRect();
+        if (r.top < 84 || r.top > window.innerHeight * 0.55) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 96), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+      }, 90);
+    }
+  }
+
+  function closeSym(restoreFocus) {
+    if (!symReveal) return;
+    var wasOpen = symOpen;
+    symOpen = false;
+    symCurrent = null;
+    setPillState(null);
+    updateRelatedDepts(null);
+    document.documentElement.removeAttribute('data-symptom');
+    document.documentElement.removeAttribute('data-sym-open');
+    if (!wasOpen) return;
+    symReveal.setAttribute('aria-hidden', 'true');
+    symReveal.setAttribute('inert', '');
+    var panel = symPanel;
+    var dragged = !!(panel && (panel.classList.contains('is-dragging') || panel.style.transform));
+    var finish = function () {
+      symReveal.classList.remove('is-open');
+      if (symBackdrop) symBackdrop.classList.remove('is-open');
+      document.documentElement.classList.remove('sym-lock');
+      if (panel) { panel.setAttribute('aria-modal', 'false'); panel.scrollTop = 0; }
+    };
+    if (panel) {
+      panel.classList.remove('is-dragging');
+      if (dragged) {
+        window.requestAnimationFrame(function () { panel.style.transform = ''; finish(); });
+      } else {
+        finish();
+      }
+    } else {
+      finish();
+    }
+    var lastPill = restoreFocus ? symLastPill : null;
+    symLastPill = null;
+    if (lastPill) {
+      try { lastPill.focus({ preventScroll: true }); } catch (e) { lastPill.focus(); }
+    }
+  }
+
+  function goToDept(id, key) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var mobile = isMobileSheet();
+    closeSym(false);
+    if (key && SYMPTOMS[key]) updateRelatedDepts(key);
+    var run = function () {
+      target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      target.classList.remove('is-flash');
+      void target.offsetWidth;
+      target.classList.add('is-flash');
+      window.setTimeout(function () { target.classList.remove('is-flash'); }, 2600);
+    };
+    if (mobile) {
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(run); });
+    } else {
+      window.setTimeout(run, prefersReducedMotion() ? 0 : 580);
+    }
   }
 
   symptomPills.forEach(function (pill) {
     pill.addEventListener('click', function () {
       var key = pill.getAttribute('data-sym');
-      var wasActive = pill.classList.contains('is-active');
-      symptomPills.forEach(function (p) { p.classList.remove('is-active'); p.setAttribute('aria-pressed', 'false'); });
-      if (wasActive) {
-        pill.setAttribute('aria-pressed', 'false');
-        if (symptomResult) symptomResult.innerHTML = '<p class="symptom-empty">증상을 선택하시면 관련 진료과와 담당 의료진을 보여 드립니다.</p>';
-        $$('.dept-card').forEach(function (card) { card.classList.remove('is-related'); });
-        document.documentElement.removeAttribute('data-symptom');
-        return;
-      }
-      pill.classList.add('is-active');
-      pill.setAttribute('aria-pressed', 'true');
-      document.documentElement.setAttribute('data-symptom', key);
-      renderSymptom(key);
+      if (!SYMPTOMS[key]) return;
+      if (symOpen && symCurrent === key) { closeSym(true); return; }
+      openSym(key, pill);
     });
   });
+
+  if (symClose) symClose.addEventListener('click', function () { closeSym(true); });
+  if (symBackdrop) symBackdrop.addEventListener('click', function () { closeSym(true); });
+
+  /* outside click (desktop): close the curtain panel */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var goLink = t.closest ? t.closest('[data-sym-go]') : null;
+    if (goLink && symReveal && symReveal.contains(goLink)) {
+      e.preventDefault();
+      goToDept(goLink.getAttribute('data-sym-go'), goLink.getAttribute('data-sym-key'));
+      return;
+    }
+    if (!symOpen || isMobileSheet() || !symReveal) return;
+    if (symReveal.contains(t)) return;
+    if (t.closest && (t.closest('.symptom-pill') || t.closest('#modal'))) return;
+    closeSym(false);
+  });
+
+  /* keyboard: Esc closes, Tab stays inside the mobile sheet */
+  document.addEventListener('keydown', function (e) {
+    if (!symOpen) return;
+    var modalEl = document.getElementById('modal');
+    if (modalEl && modalEl.classList.contains('is-open')) return;
+    if (drawer && drawer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSym(true);
+      return;
+    }
+    if (e.key === 'Tab' && isMobileSheet() && symPanel) {
+      if (!symPanel.contains(document.activeElement)) return;
+      var focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', symPanel).filter(function (el) { return el.offsetParent !== null; });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === symPanel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* swipe down on the mobile sheet to dismiss */
+  var symDrag = { active: false, startY: 0, lastY: 0, startT: 0 };
+  if (symPanel) {
+    symPanel.addEventListener('touchstart', function (e) {
+      if (!isMobileSheet() || !symOpen || e.touches.length !== 1) return;
+      if (symPanel.scrollTop > 0) { symDrag.active = false; return; }
+      symDrag.active = true;
+      symDrag.startY = e.touches[0].clientY;
+      symDrag.lastY = symDrag.startY;
+      symDrag.startT = Date.now();
+    }, { passive: true });
+    symPanel.addEventListener('touchmove', function (e) {
+      if (!symDrag.active) return;
+      var dy = e.touches[0].clientY - symDrag.startY;
+      if (symPanel.scrollTop > 0 || dy < -6) {
+        symDrag.active = false;
+        symPanel.classList.remove('is-dragging');
+        symPanel.style.transform = '';
+        return;
+      }
+      if (dy <= 0) return;
+      symDrag.lastY = e.touches[0].clientY;
+      symPanel.classList.add('is-dragging');
+      symPanel.style.transform = 'translateY(' + dy + 'px)';
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    var endSymDrag = function () {
+      if (!symDrag.active) return;
+      symDrag.active = false;
+      var dy = symDrag.lastY - symDrag.startY;
+      var dt = Math.max(Date.now() - symDrag.startT, 1);
+      var vy = dy / dt;
+      if (dy > 100 || (dy > 28 && vy > 0.55)) {
+        closeSym(true);
+      } else {
+        symPanel.classList.remove('is-dragging');
+        symPanel.style.transform = '';
+      }
+    };
+    symPanel.addEventListener('touchend', endSymDrag, { passive: true });
+    symPanel.addEventListener('touchcancel', endSymDrag, { passive: true });
+  }
+
+  /* keep desktop/mobile presentation in sync when the viewport crosses 768px */
+  var onSymMediaChange = function () {
+    if (!symOpen || !symPanel) return;
+    if (isMobileSheet()) {
+      symPanel.setAttribute('aria-modal', 'true');
+      document.documentElement.classList.add('sym-lock');
+      if (symBackdrop) symBackdrop.classList.add('is-open');
+    } else {
+      symPanel.setAttribute('aria-modal', 'false');
+      document.documentElement.classList.remove('sym-lock');
+      if (symBackdrop) symBackdrop.classList.remove('is-open');
+    }
+  };
+  if (symMobileQuery.addEventListener) symMobileQuery.addEventListener('change', onSymMediaChange);
+  else if (symMobileQuery.addListener) symMobileQuery.addListener(onSymMediaChange);
 
   /* =========================================================
      5. Data for modals
