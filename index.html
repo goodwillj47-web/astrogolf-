@@ -858,7 +858,243 @@
     font-size: 12.5px;
     color: var(--gold-light);
   }
+
+  /* ── 상담 예약 (Inquiry Reservation) ── */
+  .inq-field { margin-bottom: 20px; }
+  .inq-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    letter-spacing: -0.01em;
+  }
+  .inq-req { color: #d23a3a; font-weight: 900; line-height: 1; }
+  .inq-opt {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8a96ac;
+  }
+  .inq-input, .inq-textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: #fbfcff;
+    border: 1.5px solid #cfd8e8;
+    border-radius: 12px;
+    padding: 13px 14px;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .inq-input { min-height: 52px; }
+  .inq-textarea {
+    min-height: 116px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .inq-input::placeholder, .inq-textarea::placeholder { color: #96a2b8; opacity: 1; }
+  .inq-input:focus, .inq-textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(201, 164, 76, 0.18);
+  }
+  .post-body .inq-hint {
+    margin: 0 0 9px;
+    font-size: 12.5px;
+    color: #7e8aa0;
+  }
+  .tier-check-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  @media (min-width: 660px) {
+    .tier-check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tier-check {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+  }
+  .tier-check:hover { border-color: #c6d0e2; }
+  .tier-check:active { transform: scale(0.985); }
+  .tier-check input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tier-box {
+    flex: 0 0 auto;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    border: 2px solid #c2cde0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.2s ease;
+  }
+  .tier-box svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--navy-deep);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0.24s ease 0.04s;
+  }
+  .tier-check.is-checked {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #fdfaf1 0%, var(--gold-bg) 100%);
+    box-shadow: 0 6px 16px rgba(201, 164, 76, 0.18);
+  }
+  .tier-check.is-checked .tier-box {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.05);
+    box-shadow: 0 3px 8px rgba(201, 164, 76, 0.32);
+  }
+  .tier-check.is-checked .tier-box svg { stroke-dashoffset: 0; }
+  .tier-check:focus-within { box-shadow: 0 0 0 3px rgba(27, 42, 74, 0.22); }
+  .tier-check.is-checked:focus-within { box-shadow: 0 0 0 3px rgba(201, 164, 76, 0.36); }
+  .tier-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tier-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 7px; }
+  .tier-line .t-name { font-size: 15.5px; font-weight: 800; color: var(--navy-dark); letter-spacing: -0.01em; }
+  .tier-line .t-price { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+  .tier-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.35; }
+  .t-closed {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef1f7;
+    border: 1px solid #d8deea;
+    color: #6d7a92;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .tier-check.is-closed .t-name, .tier-check.is-closed .t-price { color: #7a869c; }
+  .tier-check.is-closed .tier-detail { color: #8b96aa; }
+  .tier-check.is-closed:not(.is-checked) .tier-box { background: #f6f8fb; border-color: #d0d8e6; }
+  .post-body .inq-error {
+    display: none;
+    margin: 9px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #b3261e;
+  }
+  .inq-group.has-error .inq-error { display: block; }
+  .inq-group.has-error .tier-check { border-color: #e4b4af; }
+  .inq-group.has-error .tier-check.is-checked { border-color: var(--gold); }
+  @keyframes inq-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .inq-group.has-error .tier-check-list { animation: inq-shake 0.3s ease; }
+  }
+  .inq-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  @media (min-width: 540px) {
+    .inq-actions { flex-direction: row; }
+    .inq-actions .btn { flex: 1; }
+  }
+  .inq-actions .btn {
+    min-height: 52px;
+    font-family: inherit;
+    font-size: 15.5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-ghost-navy {
+    background: #fff;
+    color: var(--navy-dark);
+    border: 1.5px solid var(--navy);
+    box-shadow: 0 2px 8px rgba(16, 30, 60, 0.06);
+  }
+  .btn-ghost-navy:active { background: #f2f5fb; }
+  .post-body .inq-helper {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-sub);
+  }
+  .inq-helper a {
+    color: var(--navy-dark);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Subtle scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: none; }
+
+  /* Inline confirmation toast (sits above the sticky bottom bar) */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(112px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    max-width: calc(100vw - 28px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(11, 20, 40, 0.96);
+    border: 1px solid rgba(201, 164, 76, 0.7);
+    box-shadow: 0 12px 30px rgba(11, 20, 40, 0.28);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    z-index: 70;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .tier-check, .tier-box, .tier-box svg, .toast, .inq-input, .inq-textarea { transition: none; }
+    .tier-check:active { transform: none; }
+  }
 </style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -919,7 +1155,7 @@
     <a class="idx-link" href="#sec-deduct"><div><span>03</span>차감형 2년 (골드·레드)</div><div class="idx-arrow">보기 →</div></a>
     <a class="idx-link" href="#sec-trust"><div><span>04</span>신탁 안전구조 · 제휴망 · 법인 지원</div><div class="idx-arrow">보기 →</div></a>
     <a class="idx-link" href="#sec-faq"><div><span>05</span>자주 묻는 질문 (FAQ) &amp; 구비서류</div><div class="idx-arrow">보기 →</div></a>
-    <a class="idx-link" href="#sec-contact"><div><span>06</span>상담 문의 &amp; 맞춤 견적 안내</div><div class="idx-arrow">보기 →</div></a>
+    <a class="idx-link" href="#sec-contact"><div><span>06</span>상담 예약 &amp; 맞춤 견적 문의</div><div class="idx-arrow">보기 →</div></a>
   </div>
 
   <!-- SECTION 1: 한눈에 보기 -->
@@ -1359,14 +1595,107 @@
     </article>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-box" id="sec-contact">
-    <h2>맞춤 견적 · 서면 비교표 문의</h2>
-    <p>아스트로매니저가 계약서 기준으로 모든 금액과 이용 조건을 투명하게 안내해 드립니다.</p>
-    <a class="phone-slot" href="tel:1668-3263">1668-3263</a>
-    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-      <a class="btn btn-gold" href="tel:1668-3263">📞 바로 전화 상담</a>
-      <a class="btn btn-ghost" href="#sec-overview">전 상품 비교표 보기</a>
+  <!-- SECTION 6: 상담 예약 & 전화 상담 -->
+  <section class="section" id="sec-contact">
+    <article class="post-card reveal" id="sec-inquiry">
+      <div class="post-head">
+        <span class="post-cat">상담 예약</span>
+        <h2>상담 예약 · 관심 상품을 선택해 주세요</h2>
+        <div class="post-meta">관심지역과 관심상품을 남겨 주시면 아스트로매니저가 계약서 기준으로 안내해 드립니다</div>
+      </div>
+      <div class="post-body">
+        <form id="inquiry-form" novalidate>
+          <div class="inq-field">
+            <label class="inq-label" for="inq-region">관심지역 <span class="inq-opt">선택</span></label>
+            <input class="inq-input" type="text" id="inq-region" name="region" autocomplete="address-level1" maxlength="60" placeholder="예: 서울·경기, 충청, 영남, 전국 등">
+          </div>
+
+          <div class="inq-field inq-group" id="inq-interest-group">
+            <div class="inq-label" id="inq-interest-label">관심상품 <span class="inq-req" aria-hidden="true">*</span></div>
+            <p class="inq-hint" id="inq-interest-hint">관심 있는 상품을 모두 선택해 주세요. (1개 이상 필수)</p>
+            <div class="tier-check-list" role="group" aria-labelledby="inq-interest-label" aria-describedby="inq-interest-hint inq-interest-error">
+              <label class="tier-check">
+                <input type="checkbox" name="interest" value="gold" data-name="골드스타" data-price="2,200만 원" data-detail="차감형 · 2년">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">골드스타</span><span class="t-price">2,200만 원</span></span>
+                  <span class="tier-detail">차감형 · 2년</span>
+                </span>
+              </label>
+              <label class="tier-check">
+                <input type="checkbox" name="interest" value="red" data-name="레드스타" data-price="4,400만 원" data-detail="차감형 · 2년">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">레드스타</span><span class="t-price">4,400만 원</span></span>
+                  <span class="tier-detail">차감형 · 2년</span>
+                </span>
+              </label>
+              <label class="tier-check">
+                <input type="checkbox" name="interest" value="purple" data-name="퍼플스타" data-price="1억 2,000만 원" data-detail="반환형 · 5년">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">퍼플스타</span><span class="t-price">1억 2,000만 원</span></span>
+                  <span class="tier-detail">반환형 · 5년</span>
+                </span>
+              </label>
+              <label class="tier-check">
+                <input type="checkbox" name="interest" value="pink" data-name="핑크스타" data-price="1억 3,000만 원" data-detail="반환형 · 5년">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">핑크스타</span><span class="t-price">1억 3,000만 원</span></span>
+                  <span class="tier-detail">반환형 · 5년</span>
+                </span>
+              </label>
+              <label class="tier-check">
+                <input type="checkbox" name="interest" value="black" data-name="블랙스타" data-price="2억 5,000만 원" data-detail="반환형 · 5년">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">블랙스타</span><span class="t-price">2억 5,000만 원</span></span>
+                  <span class="tier-detail">반환형 · 5년</span>
+                </span>
+              </label>
+              <label class="tier-check is-closed">
+                <input type="checkbox" name="interest" value="silver" data-name="실버스타" data-price="5,000만 원" data-detail="반환형 · 5년" data-closed="1">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">실버스타</span><span class="t-price">5,000만 원</span><span class="t-closed">[마감]</span></span>
+                  <span class="tier-detail">반환형 · 5년 · 참고 · 대기 문의</span>
+                </span>
+              </label>
+              <label class="tier-check is-closed">
+                <input type="checkbox" name="interest" value="blue" data-name="블루스타" data-price="6,000만 원" data-detail="반환형 · 5년" data-closed="1">
+                <span class="tier-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.8 8.4 6.4 12 13.2 4.4"/></svg></span>
+                <span class="tier-text">
+                  <span class="tier-line"><span class="t-name">블루스타</span><span class="t-price">6,000만 원</span><span class="t-closed">[마감]</span></span>
+                  <span class="tier-detail">반환형 · 5년 · 참고 · 대기 문의</span>
+                </span>
+              </label>
+            </div>
+            <p class="inq-error" id="inq-interest-error" role="alert">관심상품을 1개 이상 선택해 주세요.</p>
+          </div>
+
+          <div class="inq-field">
+            <label class="inq-label" for="inq-message">문의내용 <span class="inq-opt">선택</span></label>
+            <textarea class="inq-textarea" id="inq-message" name="message" rows="4" maxlength="600" placeholder="궁금하신 내용이나 편하신 연락 시간을 남겨 주세요."></textarea>
+          </div>
+
+          <div class="inq-actions">
+            <button type="button" class="btn btn-gold" id="inq-copy-btn">문의 내용 복사하기</button>
+            <a class="btn btn-ghost-navy" id="inq-sms-btn" href="sms:1668-3263">문자로 보내기</a>
+          </div>
+          <p class="inq-helper">1668 대표번호는 통신사에 따라 문자가 안 될 수 있어요. 전화 상담(<a href="tel:1668-3263">1668-3263</a>) 또는 내용 복사 후 문자·카톡으로 보내 주세요.</p>
+        </form>
+      </div>
+    </article>
+
+    <div class="cta-box">
+      <h2>맞춤 견적 · 서면 비교표 문의</h2>
+      <p>아스트로매니저가 계약서 기준으로 모든 금액과 이용 조건을 투명하게 안내해 드립니다.</p>
+      <a class="phone-slot" href="tel:1668-3263">1668-3263</a>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-gold" href="tel:1668-3263">📞 바로 전화 상담</a>
+        <a class="btn btn-ghost" href="#sec-overview">전 상품 비교표 보기</a>
+      </div>
     </div>
   </section>
 </main>
@@ -1569,6 +1898,142 @@
     }, { rootMargin: '-25% 0px -65% 0px' });
     sections.forEach(s => io.observe(s));
   }
+</script>
+
+<div class="toast" id="inquiry-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const form = document.getElementById('inquiry-form');
+  if (!form) return;
+
+  const PHONE = '1668-3263';
+  const checks = Array.from(form.querySelectorAll('input[name="interest"]'));
+  const regionEl = document.getElementById('inq-region');
+  const msgEl = document.getElementById('inq-message');
+  const group = document.getElementById('inq-interest-group');
+  const copyBtn = document.getElementById('inq-copy-btn');
+  const smsBtn = document.getElementById('inq-sms-btn');
+  const toast = document.getElementById('inquiry-toast');
+  let toastTimer = null;
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  function selectedItems() {
+    return checks.filter(c => c.checked).map(c => {
+      const closed = c.dataset.closed === '1';
+      return `${c.dataset.name} ${c.dataset.price} (${c.dataset.detail}${closed ? ' · 마감, 대기 문의' : ''})`;
+    });
+  }
+
+  function buildSummary() {
+    const region = (regionEl.value || '').trim();
+    const message = (msgEl.value || '').trim();
+    const lines = ['[아스트로골프 상담 문의]'];
+    if (region) lines.push(`· 관심지역: ${region}`);
+    lines.push(`· 관심상품: ${selectedItems().join(' / ')}`);
+    if (message) lines.push(`· 문의내용: ${message.replace(/\r?\n+/g, ' / ')}`);
+    return lines.join('\n');
+  }
+
+  function smsHref() {
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    return 'sms:' + PHONE + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(buildSummary());
+  }
+
+  function syncSmsHref() {
+    if (selectedItems().length === 0) return;
+    smsBtn.setAttribute('href', smsHref());
+  }
+
+  function clearError() {
+    group.classList.remove('has-error');
+  }
+
+  function validate() {
+    if (selectedItems().length > 0) { clearError(); return true; }
+    group.classList.remove('has-error');
+    void group.offsetWidth;
+    group.classList.add('has-error');
+    if (checks[0]) checks[0].focus();
+    return false;
+  }
+
+  function showToast(text) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    }
+    return fallbackCopy(text);
+  }
+
+  checks.forEach(c => {
+    c.addEventListener('change', () => {
+      const label = c.closest('.tier-check');
+      if (label) label.classList.toggle('is-checked', c.checked);
+      if (c.checked) clearError();
+      syncSmsHref();
+    });
+  });
+
+  regionEl.addEventListener('input', syncSmsHref);
+  msgEl.addEventListener('input', syncSmsHref);
+
+  copyBtn.addEventListener('click', async () => {
+    if (!validate()) return;
+    const ok = await copyText(buildSummary());
+    showToast(ok
+      ? '복사됐어요! 카톡이나 문자로 붙여 넣어 보내 주세요.'
+      : '복사가 안 됐어요. 문의내용을 길게 눌러 직접 복사해 주세요.');
+  });
+
+  smsBtn.addEventListener('click', (e) => {
+    if (!validate()) { e.preventDefault(); return; }
+    smsBtn.setAttribute('href', smsHref());
+  });
+
+  // Gentle scroll reveal for the 상담 예약 section
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const ro = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+    revealEls.forEach(el => ro.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+})();
 </script>
 </body>
 </html>
