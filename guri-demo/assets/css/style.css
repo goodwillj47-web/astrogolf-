@@ -315,12 +315,12 @@ a[href^="tel:"]{white-space:nowrap}
 .sym-depts{display:flex; flex-wrap:wrap; gap:8px}
 .sym-dept-pill{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; font-size:14px; font-weight:700; line-height:1.3; color:#fff; background:var(--navy); border-radius:999px; box-shadow:0 8px 18px rgba(19,38,74,.18); white-space:nowrap}
 .sym-dept-pill-dot{width:6px; height:6px; flex:none; border-radius:50%; background:var(--champagne)}
-.sym-hours-note{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-top:13px; font-size:13px; line-height:1.55; color:var(--muted)}
+.sym-hours-note{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-top:10px; font-size:13px; line-height:1.55; color:var(--muted)}
 .sym-hours-note .ico{width:15px; height:15px; color:var(--teal)}
 .sym-hours-note strong{font-weight:600; color:var(--ink)}
 .sym-hours-sep{color:var(--line-strong)}
 
-.sym-block{margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
+.sym-block{margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
 .sym-block-title{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; line-height:1.4; color:var(--teal)}
 .sym-block-count{display:inline-block; padding:1px 8px; font-size:11.5px; font-weight:700; letter-spacing:0; color:var(--navy); background:var(--champagne-soft); border-radius:999px}
 .sym-items{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
@@ -714,11 +714,11 @@ a[href^="tel:"]{white-space:nowrap}
   .sym-chrome{position:sticky; top:0; z-index:5; height:0}
   .sym-handle{display:block; position:absolute; top:10px; left:50%; width:44px; height:4px; margin-left:-22px; border-radius:999px; background:#D6D0C2}
   .sym-close{top:14px; right:14px}
-  .sym-content{padding:22px 22px 0}
+  .sym-content{padding:18px 22px 0}
   .sym-top{flex-direction:column; align-items:flex-start; gap:12px; padding-right:46px}
   .sym-title{font-size:26px}
   .sym-doc-list{grid-template-columns:1fr}
-  .sym-actions{display:grid; grid-template-columns:1fr; gap:8px; margin:20px -22px 0; padding:14px 22px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; position:sticky; bottom:0; z-index:4}
+  .sym-actions{display:grid; grid-template-columns:1fr; gap:8px; margin:16px -22px 0; padding:12px 22px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; position:sticky; bottom:0; z-index:4}
   .sym-go,.sym-tel{width:100%; min-width:0}
 }
 @media (max-width:350px){

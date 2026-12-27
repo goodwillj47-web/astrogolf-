@@ -330,11 +330,7 @@
         '</div>' +
         '<div class="sym-depts" aria-label="관련 진료과">' + deptPills + '</div>' +
       '</div>' +
-      noteHtml +
-      '<div class="sym-block">' +
-        '<h5 class="sym-block-title">이런 경우 확인해 보세요</h5>' +
-        '<ul class="sym-items">' + s.items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
-      '</div>';
+      noteHtml;
 
     if (s.doctors && s.doctors.length) {
       html += '<div class="sym-block">' +
@@ -350,6 +346,11 @@
         '</div>' +
       '</div>';
     }
+
+    html += '<div class="sym-block">' +
+      '<h5 class="sym-block-title">이런 경우 확인해 보세요</h5>' +
+      '<ul class="sym-items">' + s.items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul>' +
+      '</div>';
 
     html += '<div class="sym-actions">' +
       '<a class="btn btn--navy sym-go" href="' + s.go + '" data-sym-go="' + s.go.replace('#', '') + '" data-sym-key="' + key + '">' + s.goLabel + ' ' + ICO('arrow') + '</a>' +
