@@ -64,6 +64,8 @@ button{font-family:inherit}
 .ico{width:1.15em; height:1.15em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.18em}
 .ico--sm{width:1em; height:1em; vertical-align:-0.12em}
 .num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" on}
+.nowrap{white-space:nowrap}
+a[href^="tel:"]{white-space:nowrap}
 
 .container{width:100%; max-width:1200px; margin:0 auto; padding:0 24px}
 .section{padding:92px 0}
@@ -234,7 +236,7 @@ button{font-family:inherit}
 .hours-table tr.is-today th:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 .hours-table tr.row-night th,.hours-table tr.row-night td:first-of-type{color:var(--teal)}
 .hours-note{margin-top:14px; font-size:13.5px; line-height:1.6; color:var(--muted)}
-.hours-note a{color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:2px}
+.hours-note a{color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap}
 .hours-callout{display:flex; gap:12px; align-items:flex-start; margin-top:24px; padding:18px 22px; background:var(--champagne-soft); border:1px solid #E5D3AC; border-radius:12px; font-size:15.5px; line-height:1.6; color:var(--ink)}
 .hours-callout .ico{margin-top:3px; font-size:19px; color:#8A6A28}
 .hours-callout strong{color:#4A3610}
