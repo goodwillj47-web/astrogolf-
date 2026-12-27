@@ -139,6 +139,7 @@ a[href^="tel:"]{white-space:nowrap}
 .hero-watermark{position:absolute; right:-150px; top:-100px; width:640px; opacity:.055; pointer-events:none}
 .hero-watermark img{display:block; width:100%; height:auto}
 .hero-grid{position:relative; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:56px; align-items:center}
+.hero-grid > *{min-width:0}
 .hero-eyebrow{display:flex; align-items:center; gap:12px; margin-bottom:22px; color:#D8BF8D; font-size:15px; font-weight:600; letter-spacing:.08em}
 .hero-eyebrow::before{content:""; width:28px; height:1px; background:var(--champagne); flex:none}
 .hero h1{font-size:clamp(34px,4.35vw,56px); line-height:1.22; font-weight:700; letter-spacing:-.025em; color:#fff}
@@ -635,6 +636,14 @@ a[href^="tel:"]{white-space:nowrap}
 }
 @media (max-width:350px){
   .hero h1{font-size:26px}
+  .hero-actions{grid-template-columns:1fr}
+  .hero-actions .btn--champagne{grid-column:auto}
+  .btn--lg{font-size:14px}
+  .hero-card{padding:18px 14px; border-radius:12px}
+  .hero-card-head{flex-wrap:wrap}
+  .hero-card-date{font-size:17px}
+  .hero-card-foot{grid-template-columns:1fr}
+  .hero-card-phone{flex-direction:row; justify-content:space-between; align-items:center; gap:8px}
 }
 @media (max-width:380px){
   .hero-actions .btn--lg{font-size:13.5px}
