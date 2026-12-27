@@ -613,6 +613,11 @@ a[href^="tel:"]{white-space:nowrap}
   .doc-body{padding:14px}
   .doc-card h3{font-size:17.5px}
   .doc-bio{font-size:12.5px}
+  .doc-cta{padding:20px 14px}
+  .doc-cta h3{font-size:18px}
+  .doc-cta p{margin:10px 0 14px; font-size:12.5px}
+  .doc-cta .btn{padding:0 8px; gap:6px; font-size:13.5px}
+  .doc-cta .btn .ico{width:15px; height:15px}
   .tier{padding:24px 20px 20px}
   .checkup-cta{padding:20px 18px}
   .news-card{padding:20px 18px 18px}
@@ -632,7 +637,8 @@ a[href^="tel:"]{white-space:nowrap}
   .dept-grid{grid-template-columns:1fr}
   .dept-grid .dept-card:last-child{grid-column:auto}
   .dept-desc{min-height:0}
-  .doc-cta{padding:22px 18px}
+  .doc-cta{grid-column:1/-1; padding:22px 18px}
+  .doc-cta .btn{padding:0 14px; font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
