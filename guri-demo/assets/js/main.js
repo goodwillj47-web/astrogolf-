@@ -302,8 +302,8 @@
           '<p class="sym-doc-name">' + d.name + ' <small>' + d.role + '</small></p>' +
           '<p class="sym-doc-role"><span class="sym-doc-role-chip">' + d.dept + '</span></p>' +
           '<p class="sym-doc-specialty">' + d.specialty + '</p>' +
-          '<button class="sym-doc-link" type="button" data-doctor="' + id + '">약력 보기 ' + ICO('arrow') + '</button>' +
         '</div>' +
+        '<button class="sym-doc-link" type="button" data-doctor="' + id + '">약력 보기 ' + ICO('arrow') + '</button>' +
       '</article>';
   }
 
@@ -316,7 +316,8 @@
     var noteHtml = '';
     if (hasClinic) {
       noteHtml = '<p class="sym-hours-note">' + ICO('clock') +
-        '<span>주간 외래 <strong class="num">평일 09:00–18:00 · 토요일 09:00–13:00</strong><span class="sym-hours-sep"> · </span>야간·공휴일은 본관 1층 야간진료실</span></p>';
+        '<span class="sym-hours-part">주간 외래 <strong class="num">평일 09:00–18:00 · 토요일 09:00–13:00</strong></span>' +
+        '<span class="sym-hours-part"><span class="sym-hours-sep" aria-hidden="true">·</span>야간·공휴일은 본관 1층 야간진료실</span></p>';
     } else if (s.note) {
       noteHtml = '<p class="sym-hours-note">' + ICO('clipboard') + '<span>' + s.note + '</span></p>';
     }
@@ -465,7 +466,8 @@
     closeSym(false);
     if (key && SYMPTOMS[key]) updateRelatedDepts(key);
     var run = function () {
-      target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      var block = target.classList.contains('dept-card') ? 'center' : 'start';
+      target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: block });
       target.classList.remove('is-flash');
       void target.offsetWidth;
       target.classList.add('is-flash');

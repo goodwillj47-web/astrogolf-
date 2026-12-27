@@ -315,31 +315,32 @@ a[href^="tel:"]{white-space:nowrap}
 .sym-depts{display:flex; flex-wrap:wrap; gap:8px}
 .sym-dept-pill{display:inline-flex; align-items:center; gap:8px; padding:9px 15px; font-size:14px; font-weight:700; line-height:1.3; color:#fff; background:var(--navy); border-radius:999px; box-shadow:0 8px 18px rgba(19,38,74,.18); white-space:nowrap}
 .sym-dept-pill-dot{width:6px; height:6px; flex:none; border-radius:50%; background:var(--champagne)}
-.sym-hours-note{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-top:10px; font-size:13px; line-height:1.55; color:var(--muted)}
+.sym-hours-note{display:flex; flex-wrap:wrap; align-items:center; gap:2px 9px; margin-top:10px; font-size:13px; line-height:1.55; color:var(--muted)}
 .sym-hours-note .ico{width:15px; height:15px; color:var(--teal)}
+.sym-hours-part + .sym-hours-part{white-space:nowrap}
 .sym-hours-note strong{font-weight:600; color:var(--ink)}
-.sym-hours-sep{color:var(--line-strong)}
+.sym-hours-sep{margin-right:5px; color:#B9B1A0}
 
-.sym-block{margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+.sym-block{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
 .sym-block-title{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; line-height:1.4; color:var(--teal)}
 .sym-block-count{display:inline-block; padding:1px 8px; font-size:11.5px; font-weight:700; letter-spacing:0; color:var(--navy); background:var(--champagne-soft); border-radius:999px}
 .sym-items{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
-.sym-items li{padding:7px 12px; font-size:13.5px; line-height:1.4; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px}
+.sym-items li{padding:6px 11px; font-size:13.5px; line-height:1.4; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px}
 
-.sym-doc-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; margin-top:12px}
-.sym-doc{display:flex; align-items:center; gap:14px; padding:14px 16px; background:#FBFCFC; border:1px solid var(--line); border-radius:14px; transition:border-color .18s, box-shadow .18s, background .18s}
+.sym-doc-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:10px; margin-top:12px}
+.sym-doc{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px 14px; padding:14px 16px; background:#FBFCFC; border:1px solid var(--line); border-radius:14px; transition:border-color .18s, box-shadow .18s, background .18s}
 .sym-doc:hover{background:#fff; border-color:#C9BFA9; box-shadow:var(--shadow-sm)}
-.sym-doc-photo{flex:none; width:72px; height:72px; border-radius:50%; overflow:hidden; background:#EDF0F3; box-shadow:0 0 0 2px #fff, 0 0 0 4px #DCE7E5}
+.sym-doc-photo{grid-column:1; grid-row:1; flex:none; width:72px; height:72px; border-radius:50%; overflow:hidden; background:#EDF0F3; box-shadow:0 0 0 2px #fff, 0 0 0 4px #DCE7E5}
 .sym-doc-photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
-.sym-doc-info{flex:1; min-width:0}
+.sym-doc-info{grid-column:2; grid-row:1; min-width:0}
 .sym-doc-name{font-size:18px; font-weight:700; letter-spacing:-.02em; line-height:1.3; color:var(--navy)}
 .sym-doc-name small{margin-left:3px; font-size:13px; font-weight:600; color:var(--muted)}
 .sym-doc-role{margin-top:5px}
 .sym-doc-role-chip{display:inline-block; padding:3px 10px; font-size:12.5px; font-weight:700; line-height:1.4; color:var(--teal); background:var(--teal-100); border-radius:999px}
 .sym-doc-specialty{margin-top:6px; font-size:12.5px; line-height:1.5; color:var(--muted)}
-.sym-doc-link{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:0; border:0; background:none; font-size:13px; font-weight:700; line-height:1.4; color:var(--navy); cursor:pointer}
+.sym-doc-link{grid-column:3; grid-row:1; align-self:center; display:inline-flex; align-items:center; gap:5px; padding:9px 15px; border:1px solid var(--line-strong); border-radius:999px; background:#fff; font-size:13px; font-weight:700; line-height:1.3; color:var(--navy); white-space:nowrap; cursor:pointer; transition:border-color .15s, background .15s, color .15s}
 .sym-doc-link .ico{width:14px; height:14px; transition:transform .15s}
-.sym-doc-link:hover{color:var(--teal)}
+.sym-doc-link:hover{border-color:var(--navy); color:var(--navy)}
 .sym-doc-link:hover .ico{transform:translateX(3px)}
 
 .sym-center-card{display:flex; align-items:center; gap:14px; margin-top:12px; padding:16px 18px; background:#FFFDF8; border:1px solid #E7D8B8; border-radius:14px}
@@ -714,11 +715,16 @@ a[href^="tel:"]{white-space:nowrap}
   .sym-chrome{position:sticky; top:0; z-index:5; height:0}
   .sym-handle{display:block; position:absolute; top:10px; left:50%; width:44px; height:4px; margin-left:-22px; border-radius:999px; background:#D6D0C2}
   .sym-close{top:14px; right:14px}
-  .sym-content{padding:18px 22px 0}
-  .sym-top{flex-direction:column; align-items:flex-start; gap:12px; padding-right:46px}
+  .sym-content{padding:16px 22px 0}
+  .sym-top{flex-direction:column; align-items:flex-start; gap:10px; padding-right:46px}
   .sym-title{font-size:26px}
   .sym-doc-list{grid-template-columns:1fr}
-  .sym-actions{display:grid; grid-template-columns:1fr; gap:8px; margin:16px -22px 0; padding:12px 22px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; position:sticky; bottom:0; z-index:4}
+  .sym-doc{grid-template-columns:auto minmax(0,1fr); gap:6px 14px; padding:12px 14px}
+  .sym-doc-photo{grid-row:1 / span 2; align-self:center}
+  .sym-doc-info{grid-column:2; grid-row:1}
+  .sym-doc-link{grid-column:2; grid-row:2; justify-self:start; padding:0; border:0; background:none; font-size:13px}
+  .sym-doc-link:hover{color:var(--teal)}
+  .sym-actions{display:grid; grid-template-columns:1fr; gap:8px; margin:14px -22px 0; padding:12px 22px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; position:sticky; bottom:0; z-index:4}
   .sym-go,.sym-tel{width:100%; min-width:0}
 }
 @media (max-width:350px){
